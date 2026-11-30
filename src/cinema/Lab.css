@@ -1,0 +1,13 @@
+.lab { position: fixed; z-index: 10; top: 1rem; right: 1rem; width: min(23rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); overflow: auto; overscroll-behavior: contain; background: #111a1cf5; border: 1px solid #918268; color: #f0eee7; padding: 1rem 1.15rem; font: .87rem/1.35 var(--sans); box-shadow: 0 12px 32px #0004; }
+.lab header, .lab dl div { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.lab h2 { font: 1.35rem Georgia, serif; }
+.lab header button { font-size: 1.5rem; }
+.lab label { display: block; margin-top: .65rem; }
+.lab output { float: right; color: var(--gold); }
+.lab select, .lab input[type=range] { width: 100%; display: block; margin: .3rem 0 0; accent-color: #c5a363; }
+.lab select { background: #222d2d; color: inherit; padding: .4rem; }
+.lab .check { display: flex; gap: .45rem; align-items: center; }
+.lab .check input { accent-color: #b99b63; }
+.lab dl { margin: 1rem 0 0; padding-top: .5rem; border-top: 1px solid #756c58; }
+.lab dl div { align-items: baseline; padding: .18rem 0; }
+.lab dd { text-align: right; margin: 0; color: #f1d9a4; font-variant-numeric: tabular-nums; }
