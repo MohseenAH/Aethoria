@@ -118,43 +118,99 @@ try {
     await waitFor('!!document.querySelector(".lab select")', 'P opens panel')
   }
 
+  const journeyStops = [
+    { progress: 0, scene: 0 },
+    { progress: 0.08, scene: 0 },
+    { progress: 0.16, scene: 1 },
+    { progress: 0.27, scene: 2 },
+    { progress: 0.37, scene: 3 },
+    { progress: 0.48, scene: 4 },
+    { progress: 0.59, scene: 5 },
+    { progress: 0.70, scene: 6 },
+    { progress: 0.81, scene: 7 },
+    { progress: 0.96, scene: 8 },
+    { progress: 0.81, scene: 7 },
+    { progress: 0.59, scene: 5 },
+    { progress: 0.37, scene: 3 },
+    { progress: 0.16, scene: 1 },
+    { progress: 0, scene: 0 },
+  ]
+
   for (const cold of [true, false]) {
     await send('Network.setCacheDisabled', {cacheDisabled:cold})
     await send('Page.reload')
     await waitFor('!!document.querySelector(".lab select") && window.visibleFrame()', 'journey ready')
-    for (const progress of [0,.2,.32,.334,.5,.662,.668,.76,1,.76,.668,.662,.5,.334,.32,0]) {
-      await scroll(progress)
-      await sleep(650)
-      const scene = Math.min(2,Math.floor(progress*(30-1/24)/10))
-      await until(async () => (await read())['Displayed scene'] === String(scene+1), 'scene '+scene)
-      assert.ok(await evaluate('window.visibleFrame()'), 'blank in journey')
+    for (const stop of journeyStops) {
+      await scroll(stop.progress)
+      await sleep(750)
+      await until(async () => (await read())['Displayed scene'] === String(stop.scene + 1), 'scene ' + stop.scene)
+      assert.ok(await evaluate('window.visibleFrame()'), 'blank in journey at scene ' + stop.scene)
       assert.ok(await evaluate('window.liveBitmaps <= 18'), 'decoded cache bound')
     }
-    for (const progress of [.95,.02,.67,.33,.9,.1]) {
-      await scroll(progress); await sleep(35)
+    for (const progress of [.95,.05,.72,.28,.85,.12]) {
+      await scroll(progress); await sleep(45)
       assert.ok(await evaluate('window.visibleFrame()'), 'blank on rapid reversal')
     }
-    await scroll(.75); await sleep(650); await settle('rapid recovery')
-    assert.equal((await read())['Displayed scene'],'3')
-    console.log(cold ? 'Cold journey passed' : 'Warm journey passed')
+    await scroll(.81); await sleep(750); await settle('rapid recovery')
+    assert.equal((await read())['Displayed scene'],'8')
+    console.log(cold ? 'Cold 9-scene journey passed' : 'Warm 9-scene journey passed')
   }
-  await scroll(.1); await sleep(650)
+
+  // Test chapter navigation across all five chapters and restart from final horizon.
+  const navCount = await evaluate('document.querySelectorAll(".chapter-nav button").length')
+  assert.equal(navCount, 5, 'five chapter nav buttons')
+  for (let i = 0; i < 5; i++) {
+    await evaluate(`document.querySelectorAll(".chapter-nav button")[${i}].click()`)
+    await until(async () => (await evaluate('document.querySelector(".chapter-nav span")?.textContent')) === 'Chapter ' + ['I','II','III','IV','V'][i], 'nav chapter ' + (i + 1))
+    await sleep(750)
+    assert.ok(await evaluate('window.visibleFrame()'), 'visible frame after chapter nav ' + (i + 1))
+    if (process.env.CINEMA_SCREENSHOT_DIR) {
+      await evaluate('document.querySelector(".lab header button")?.click()')
+      await waitFor('!document.querySelector(".lab")', 'close lab for shot')
+      const shot = await send('Page.captureScreenshot', { format: 'png' })
+      writeFileSync(path.join(process.env.CINEMA_SCREENSHOT_DIR, `chapter-${i + 1}.png`), Buffer.from(shot.data, 'base64'))
+      await evaluate('window.dispatchEvent(new KeyboardEvent("keydown",{key:"p"}))')
+      await waitFor('!!document.querySelector(".lab select")', 'reopen lab')
+    }
+  }
+  await scroll(1); await sleep(850); await settle('final horizon')
+  assert.equal((await read())['Displayed scene'], '9')
+  await waitFor('parseFloat(getComputedStyle(document.querySelector(".horizon-finale")).opacity) > 0.9', 'horizon finale visible')
+  if (process.env.CINEMA_SCREENSHOT_DIR) {
+    await evaluate('document.querySelector(".lab header button")?.click()')
+    await waitFor('!document.querySelector(".lab")', 'close lab for finale shot')
+    const shot = await send('Page.captureScreenshot', { format: 'png' })
+    writeFileSync(path.join(process.env.CINEMA_SCREENSHOT_DIR, 'final-horizon.png'), Buffer.from(shot.data, 'base64'))
+    await evaluate('window.dispatchEvent(new KeyboardEvent("keydown",{key:"p"}))')
+    await waitFor('!!document.querySelector(".lab select")', 'reopen lab')
+  }
+  await evaluate('document.querySelector(".restart-link").click()')
+  await until(async () => (await evaluate('scrollY')) < 10, 'restart returns to top')
+
+  // Test failed-frame recovery on a fresh scene jump.
+  await evaluate('window.failFrame = "/chapter4/sequences/01-desert-journey/150/frame-0075.webp"')
+  await scroll(0.59); await sleep(400)
+  await until(() => evaluate('window.failedOnce === true'), 'injected frame failure')
+  await sleep(1700); await settle('failed-frame recovery')
+  assert.ok(await evaluate('window.visibleFrame()'), 'visible frame after recovery')
+
+  await scroll(.04); await sleep(650)
   for (const mode of ['20','60','150','video']) {
     const before=await evaluate('scrollY')
     await choose(mode); await sleep(700); await settle('mode handoff')
     assert.equal(await evaluate('scrollY'), before)
     assert.ok(await evaluate('window.visibleFrame()'))
   }
-  await scroll(.8); await sleep(900); await settle('native scene handoff')
+  await scroll(.81); await sleep(900); await settle('native scene handoff')
   await choose('150'); await sleep(400)
   await waitFor('!document.querySelector("video").hasAttribute("src")', 'video released')
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 810, deviceScaleFactor: 2, mobile: false })
   await scroll(.5)
-  await sleep(650)
+  await sleep(750)
   assert.ok(await evaluate('window.visibleFrame() && document.querySelector("canvas").width === Math.round(document.querySelector(".stage").clientWidth * 1.5) && document.documentElement.scrollWidth <= innerWidth'), 'responsive cover')
   await slider(0, 0)
-  await slider(1, 6)
-  await waitFor('Math.abs(scrollY / (document.documentElement.scrollHeight-innerHeight) - .5) < .02 && document.documentElement.scrollHeight > 6 * innerHeight', 'scroll distance preserves normalized position')
+  await slider(1, 18)
+  await waitFor('Math.abs(scrollY / (document.documentElement.scrollHeight-innerHeight) - .5) < .02 && document.documentElement.scrollHeight > 18 * innerHeight', 'scroll distance preserves normalized position')
   await slider(2, .75)
   await waitFor('document.querySelector("canvas").width === Math.round(document.querySelector(".stage").clientWidth * .75)', 'live DPR control')
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
@@ -168,9 +224,9 @@ try {
   await evaluate('window.dispatchEvent(new KeyboardEvent("keydown",{key:"p"}))')
   await sleep(300)
   assert.equal(await evaluate('!!document.querySelector(".lab")'), false)
-  assert.ok(requests.some(url => url.includes('/03-interior/150/')), 'interior sequence fetched')
+  assert.ok(requests.some(url => url.includes('/02-final-horizon/150/')), 'final horizon sequence fetched')
   assert.deepEqual(errors, [])
-  console.log('Resize, reduced motion, bitmap and video cleanup, production lab exclusion: passed.')
+  console.log('Chapter nav, finale, recovery, resize, reduced motion, cleanup, production lab exclusion: passed.')
 } catch (error) {
   if (socket?.readyState === WebSocket.OPEN) console.error(await evaluate('({url:location.href,text:document.body.innerText.slice(0,2200),canvas:document.querySelector("canvas")?.style.opacity})'), errors, requests.slice(-10))
   throw error
