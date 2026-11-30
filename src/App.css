@@ -55,6 +55,8 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
   .journey { margin-left: auto; }
   .track { width: 1.35rem; }
   .horizon-mark { margin-bottom: 1.2rem; }
+  .chapter-nav { gap: .55rem; letter-spacing: .1em; }
+  .chapter-nav span { display: none; }
 }
 @media (max-height: 490px) {
   .compass { width: 1.5rem; height: 1.5rem; }
@@ -63,5 +65,15 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
   .discover { gap: .3rem; }
 }
 .boundary-fog { opacity: 0; background: radial-gradient(ellipse at 35% 55%, #e9e2cf, #cbd4cd 70%, #95aaa4); }
+.boundary-fog[data-transition="shadow"] { background: radial-gradient(ellipse at 50% 48%, #201c17e8 0%, #110f0df8 52%, #08090a 100%); }
+.boundary-fog[data-transition="dust"] { background: radial-gradient(ellipse at 50% 45%, #e1d0b0, #b3956a 64%, #52412b 100%); }
+.boundary-fog[data-transition="veil"] { background: radial-gradient(ellipse at 50% 52%, #e6ece9, #b7cbca 68%, #5e7e80); }
 .chapter-nav { display: flex; align-items: center; gap: 1rem; font: .75rem var(--sans); text-transform: uppercase; letter-spacing: .15em; }
-.chapter-nav button { padding: .65rem .3rem; color: var(--gold); }
+.chapter-nav span { color: #e4d7bd; margin-right: .15rem; }
+.chapter-nav button { position: relative; padding: .65rem .3rem; color: var(--gold); opacity: .68; transition: opacity .25s ease, color .25s ease; }
+.chapter-nav button:hover, .chapter-nav button[data-active="true"] { opacity: 1; color: #ffe3a2; }
+.chapter-nav button[data-active="true"]::after { content: ''; position: absolute; left: .3rem; right: .3rem; bottom: .38rem; height: 1px; background: var(--gold); }
+.horizon-finale { position: absolute; left: clamp(1.4rem, 4.4vw, 5rem); right: clamp(1.4rem, 4.4vw, 5rem); bottom: clamp(4.8rem, 12vh, 7.5rem); display: flex; flex-direction: column; align-items: center; text-align: center; gap: .75rem; visibility: hidden; pointer-events: none; }
+.finale-line { font-size: clamp(1.1rem, 1.75vw, 1.7rem); font-style: italic; text-shadow: 0 2px 14px #0b1416; max-width: 34ch; }
+.restart-link { pointer-events: auto; margin-top: .25rem; padding: .55rem 1.25rem; border: 1px solid #dfc28b80; font: 500 .72rem var(--sans); text-transform: uppercase; letter-spacing: .24em; color: #ffe3a2; background: #0f191b88; transition: border-color .25s ease, background-color .25s ease; }
+.restart-link:hover { border-color: #ffe3a2; background: #142225cc; }

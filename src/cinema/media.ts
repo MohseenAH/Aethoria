@@ -1,3 +1,5 @@
+import type { SceneConfig } from './chapters'
+
 export interface SourceFrame {
   url: string
   scene?: number
@@ -23,21 +25,76 @@ export interface Clip {
   sizeBytes: number
 }
 
-export interface ChapterMedia {
-  video: Clip
+export interface StillImage {
+  sourcePath: string
+  originalPath: string
+  width: number
+  height: number
+  optimized: {
+    url: string
+    width: number
+    height: number
+    sizeBytes: number
+  }
+}
+
+export interface AssetManifest {
+  version: number
+  images: StillImage[]
+  videos: Clip[]
   sequences: Sequence[]
 }
 
-export async function loadChapter(videoUrl: string, signal: AbortSignal): Promise<ChapterMedia> {
-  const response = await fetch(import.meta.env.BASE_URL + 'assets/asset-manifest.json', { signal })
-  if (!response.ok) throw new Error('The asset manifest is unavailable.')
-  const manifest: { videos: Clip[]; sequences: Sequence[] } = await response.json()
-  const video = manifest.videos.find(v => v.url === videoUrl)
-  const sequences = manifest.sequences.filter(s => s.sourceUrl === videoUrl).sort((a, b) => a.frameCount - b.frameCount)
-  if (!video || !sequences.length || !sequences.every(s => s.frames.length && s.frames.length === s.frameCount)) {
-    throw new Error('The chapter media is incomplete.')
+export interface ChapterMedia {
+  config: SceneConfig
+  video: Clip
+  sequences: Sequence[]
+  posterUrl: string
+}
+
+let cachedManifest: Promise<AssetManifest> | null = null
+
+export function loadManifest(signal?: AbortSignal): Promise<AssetManifest> {
+  if (!cachedManifest) {
+    cachedManifest = fetch(import.meta.env.BASE_URL + 'assets/asset-manifest.json')
+      .then(async response => {
+        if (!response.ok) throw new Error('The asset manifest is unavailable.')
+        return response.json() as Promise<AssetManifest>
+      })
+      .catch(error => {
+        cachedManifest = null
+        throw error
+      })
   }
-  return { video, sequences }
+  if (!signal) return cachedManifest
+  if (signal.aborted) return Promise.reject(new DOMException('Aborted', 'AbortError'))
+  return new Promise<AssetManifest>((resolve, reject) => {
+    const onAbort = () => reject(new DOMException('Aborted', 'AbortError'))
+    signal.addEventListener('abort', onAbort, { once: true })
+    cachedManifest!.then(
+      manifest => { signal.removeEventListener('abort', onAbort); resolve(manifest) },
+      error => { signal.removeEventListener('abort', onAbort); reject(error) },
+    )
+  })
+}
+
+export function resolveChapter(manifest: AssetManifest, config: SceneConfig): ChapterMedia {
+  const video = manifest.videos.find(v => v.url === config.videoUrl)
+  const sequences = manifest.sequences.filter(s => s.sourceUrl === config.videoUrl).sort((a, b) => a.frameCount - b.frameCount)
+  if (!video || !sequences.length || !sequences.every(s => s.frames.length && s.frames.length === s.frameCount)) {
+    throw new Error('The chapter media is incomplete: ' + config.videoUrl)
+  }
+  const still = config.posterPath
+    ? manifest.images.find(i => i.sourcePath === config.posterPath || i.originalPath === config.posterPath)
+    : undefined
+  const defaultSequence = sequences.find(s => s.frameCount === config.defaultFrameCount) ?? sequences.at(-1)!
+  const posterUrl = still?.optimized.url ?? defaultSequence.frames[0].url
+  return { config, video, sequences, posterUrl }
+}
+
+export async function loadJourney(scenes: SceneConfig[], signal?: AbortSignal): Promise<ChapterMedia[]> {
+  const manifest = await loadManifest(signal)
+  return scenes.map(scene => resolveChapter(manifest, scene))
 }
 
 // Return the first frame at or after the target presentation time.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import CinematicStage from './cinema/CinematicStage'
-import { loadChapter } from './cinema/media'
+import { CHAPTERS, DEFAULT_JOURNEY_DISTANCE, SCENES } from './cinema/chapters'
+import { loadJourney } from './cinema/media'
 import type { ChapterMedia } from './cinema/media'
 import './App.css'
 
@@ -10,13 +11,15 @@ export default function App() {
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
-    Promise.all(['/assets/chapter1/videos/01-reveal.mp4', '/assets/chapter1/videos/02-approach.mp4', '/assets/chapter2/videos/03-interior.mp4'].map(url => loadChapter(url, controller.signal)))
+    loadJourney(SCENES, controller.signal)
       .then(value => { if (!controller.signal.aborted) setMedia(value) })
-      .catch(() => { if (!controller.signal.aborted) setError(true) })
+      .catch(err => {
+        if (!controller.signal.aborted && err?.name !== 'AbortError') setError(true)
+      })
     return () => controller.abort()
   }, [attempt])
   return <main>{media
-    ? <CinematicStage media={media} numeral="I" title="Beyond the Clouds" opening={<>
+    ? <CinematicStage media={media} chapters={CHAPTERS} defaultDistance={DEFAULT_JOURNEY_DISTANCE} opening={<>
       <div className="horizon-mark" aria-hidden="true"><span className="compass"><i/></span></div>
       <p className="kicker">A world beyond imagination</p>
       <h1>AETHORIA</h1>

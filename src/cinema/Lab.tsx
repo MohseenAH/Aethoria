@@ -37,12 +37,12 @@ export default function Lab({ settings, media, meter, change, close, prefersRedu
     {prefersReduced && <label className="check"><input type="checkbox" checked={previewMotion}
       onChange={e => setPreviewMotion(e.target.checked)}/>Preview motion for this session</label>}
     <label>Smoothing <output>{settings.smoothing.toFixed(2)} s</output><input type="range" min="0" max="1" step=".05" value={settings.smoothing} onChange={e => change({ smoothing: +e.target.value })}/></label>
-    <label>Scroll distance <output>{settings.distance} viewports</output><input type="range" min="1" max="24" step=".5" value={settings.distance} onChange={e => change({ distance: +e.target.value })}/></label>
+    <label>Scroll distance <output>{settings.distance} viewports</output><input type="range" min="1" max={Math.max(48, Math.ceil(media.length * 6))} step=".5" value={settings.distance} onChange={e => change({ distance: +e.target.value })}/></label>
     <label>Canvas DPR cap <output>{settings.dpr}×</output><input disabled={native} type="range" min=".5" max="2" step=".25" value={settings.dpr} onChange={e => change({ dpr: +e.target.value })}/></label>
     <label className="check"><input disabled={native} type="checkbox" checked={settings.blend} onChange={e => change({ blend: e.target.checked })}/>Adjacent-frame blending</label>
     <label className="check"><input type="checkbox" checked={settings.atmosphere} onChange={e => change({ atmosphere: e.target.checked })}/>Atmospheric overlays</label>
     <dl>
-      {row('Active scene', ['01 · Reveal', '02 · Approach', '03 · Interior'][scene])}
+      {row('Active scene', current.config.label)}
       {row('Displayed scene', d?.shownScene == null ? '—' : d.shownScene + 1)}
       {row('Pending image requests', d?.pending ?? '—')}
       {row('Scroll progress', ((reading?.progress ?? 0) * 100).toFixed(1) + '%')}
