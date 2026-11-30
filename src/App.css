@@ -74,6 +74,18 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
 .chapter-nav button:hover, .chapter-nav button[data-active="true"] { opacity: 1; color: #ffe3a2; }
 .chapter-nav button[data-active="true"]::after { content: ''; position: absolute; left: .3rem; right: .3rem; bottom: .38rem; height: 1px; background: var(--gold); }
 .horizon-finale { position: absolute; left: clamp(1.4rem, 4.4vw, 5rem); right: clamp(1.4rem, 4.4vw, 5rem); bottom: clamp(4.8rem, 12vh, 7.5rem); display: flex; flex-direction: column; align-items: center; text-align: center; gap: .75rem; visibility: hidden; pointer-events: none; }
-.finale-line { font-size: clamp(1.1rem, 1.75vw, 1.7rem); font-style: italic; text-shadow: 0 2px 14px #0b1416; max-width: 34ch; }
-.restart-link { pointer-events: auto; margin-top: .25rem; padding: .55rem 1.25rem; border: 1px solid #dfc28b80; font: 500 .72rem var(--sans); text-transform: uppercase; letter-spacing: .24em; color: #ffe3a2; background: #0f191b88; transition: border-color .25s ease, background-color .25s ease; }
-.restart-link:hover { border-color: #ffe3a2; background: #142225cc; }
+.creator-veil { opacity: 0; background: radial-gradient(ellipse at 50% 42%, #13181a 0%, #090b0d 55%, #050608 100%); }
+.creator-particles { opacity: .95; }
+.creator-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2rem clamp(1.4rem, 5vw, 5rem); text-align: center; visibility: hidden; pointer-events: none; }
+.creator-line { position: absolute; max-width: 30ch; font-size: clamp(1.35rem, 2.5vw, 2.5rem); font-weight: 400; font-style: italic; letter-spacing: .03em; line-height: 1.35; color: #f6eed9; text-shadow: 0 2px 20px #000; visibility: hidden; }
+.creator-signature { display: flex; flex-direction: column; align-items: center; gap: .65rem; visibility: hidden; }
+.creator-crest { display: flex; align-items: center; gap: .95rem; margin-bottom: .5rem; }
+.creator-crest::before, .creator-crest::after { content: ''; width: clamp(2.8rem, 6vw, 5.5rem); height: 1px; background: linear-gradient(90deg, transparent, #dfc28bc4); }
+.creator-crest::after { transform: rotate(180deg); }
+.creator-diamond { width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--gold); background: #221c12; }
+.creator-monogram { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-size: clamp(3.4rem, 9vw, 8.2rem); font-weight: 400; line-height: 1.02; letter-spacing: .24em; text-indent: .24em; color: #f9efd8; text-shadow: 0 4px 32px #dfc28b2b; margin: .15rem 0 .25rem; }
+.creator-name { font-family: var(--sans); font-size: clamp(.78rem, 1.05vw, .98rem); font-weight: 500; text-transform: uppercase; letter-spacing: .34em; text-indent: .34em; color: #f1dfb7; }
+.creator-role { font-family: var(--sans); font-size: clamp(.68rem, .85vw, .78rem); text-transform: uppercase; letter-spacing: .26em; text-indent: .26em; color: #cbb994; margin-bottom: .35rem; }
+.creator-closing { font-size: clamp(1.05rem, 1.5vw, 1.45rem); font-style: italic; color: #e9dec2; margin-top: .25rem; }
+.restart-link { pointer-events: auto; margin-top: .9rem; padding: .6rem 1.4rem; border: 1px solid #dfc28b80; font: 500 .72rem var(--sans); text-transform: uppercase; letter-spacing: .24em; color: #ffe3a2; background: #0b0e11b8; transition: border-color .25s ease, background-color .25s ease; }
+.restart-link:hover { border-color: #ffe3a2; background: #171c20eb; }

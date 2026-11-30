@@ -64,6 +64,7 @@ try {
   const tabs = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json()
   socket = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl)
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
+  const failedResponses = []
   socket.onmessage = ({ data }) => {
     const message = JSON.parse(data)
     if (message.id) {
@@ -73,6 +74,9 @@ try {
       calls.delete(message.id)
     } else if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text)
     else if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url)
+    else if (message.method === 'Network.responseReceived' && message.params.response.status >= 400 && !message.params.response.url.includes('frame-0075.webp')) {
+      failedResponses.push(message.params.response.status + ' ' + message.params.response.url)
+    }
   }
   await send('Page.enable')
   await send('Network.enable')
@@ -120,19 +124,19 @@ try {
 
   const journeyStops = [
     { progress: 0, scene: 0 },
-    { progress: 0.08, scene: 0 },
-    { progress: 0.16, scene: 1 },
-    { progress: 0.27, scene: 2 },
-    { progress: 0.37, scene: 3 },
-    { progress: 0.48, scene: 4 },
-    { progress: 0.59, scene: 5 },
-    { progress: 0.70, scene: 6 },
-    { progress: 0.81, scene: 7 },
-    { progress: 0.96, scene: 8 },
-    { progress: 0.81, scene: 7 },
-    { progress: 0.59, scene: 5 },
-    { progress: 0.37, scene: 3 },
-    { progress: 0.16, scene: 1 },
+    { progress: 0.07, scene: 0 },
+    { progress: 0.14, scene: 1 },
+    { progress: 0.24, scene: 2 },
+    { progress: 0.33, scene: 3 },
+    { progress: 0.43, scene: 4 },
+    { progress: 0.52, scene: 5 },
+    { progress: 0.62, scene: 6 },
+    { progress: 0.71, scene: 7 },
+    { progress: 0.82, scene: 8 },
+    { progress: 0.71, scene: 7 },
+    { progress: 0.52, scene: 5 },
+    { progress: 0.33, scene: 3 },
+    { progress: 0.14, scene: 1 },
     { progress: 0, scene: 0 },
   ]
 
@@ -147,23 +151,23 @@ try {
       assert.ok(await evaluate('window.visibleFrame()'), 'blank in journey at scene ' + stop.scene)
       assert.ok(await evaluate('window.liveBitmaps <= 18'), 'decoded cache bound')
     }
-    for (const progress of [.95,.05,.72,.28,.85,.12]) {
+    for (const progress of [.85,.05,.62,.24,.78,.12]) {
       await scroll(progress); await sleep(45)
       assert.ok(await evaluate('window.visibleFrame()'), 'blank on rapid reversal')
     }
-    await scroll(.81); await sleep(750); await settle('rapid recovery')
+    await scroll(.71); await sleep(750); await settle('rapid recovery')
     assert.equal((await read())['Displayed scene'],'8')
-    console.log(cold ? 'Cold 9-scene journey passed' : 'Warm 9-scene journey passed')
+    console.log(cold ? 'Cold 9-scene 60f journey passed' : 'Warm 9-scene 60f journey passed')
   }
 
-  // Test chapter navigation across all five chapters and restart from final horizon.
+  // Verify all six chapter nav buttons and Chapter VI creator sequence.
   const navCount = await evaluate('document.querySelectorAll(".chapter-nav button").length')
-  assert.equal(navCount, 5, 'five chapter nav buttons')
-  for (let i = 0; i < 5; i++) {
+  assert.equal(navCount, 6, 'six chapter nav buttons')
+  for (let i = 0; i < 6; i++) {
     await evaluate(`document.querySelectorAll(".chapter-nav button")[${i}].click()`)
-    await until(async () => (await evaluate('document.querySelector(".chapter-nav span")?.textContent')) === 'Chapter ' + ['I','II','III','IV','V'][i], 'nav chapter ' + (i + 1))
+    await until(async () => (await evaluate('document.querySelector(".chapter-nav span")?.textContent')) === 'Chapter ' + ['I','II','III','IV','V','VI'][i], 'nav chapter ' + (i + 1))
     await sleep(750)
-    assert.ok(await evaluate('window.visibleFrame()'), 'visible frame after chapter nav ' + (i + 1))
+    assert.ok(await evaluate('window.visibleFrame() || parseFloat(getComputedStyle(document.querySelector(".creator-veil")).opacity) > 0.8'), 'visible state after chapter nav ' + (i + 1))
     if (process.env.CINEMA_SCREENSHOT_DIR) {
       await evaluate('document.querySelector(".lab header button")?.click()')
       await waitFor('!document.querySelector(".lab")', 'close lab for shot')
@@ -173,23 +177,28 @@ try {
       await waitFor('!!document.querySelector(".lab select")', 'reopen lab')
     }
   }
-  await scroll(1); await sleep(850); await settle('final horizon')
-  assert.equal((await read())['Displayed scene'], '9')
-  await waitFor('parseFloat(getComputedStyle(document.querySelector(".horizon-finale")).opacity) > 0.9', 'horizon finale visible')
+  await scroll(0.915); await sleep(750)
+  await waitFor('document.body.innerText.includes("Every world begins with imagination.")', 'creator line 1')
+  await scroll(0.935); await sleep(750)
+  await waitFor('document.body.innerText.includes("What you witnessed was once only a thought.")', 'creator line 2')
+  await scroll(0.955); await sleep(750)
+  await waitFor('document.body.innerText.includes("And every world has a creator.")', 'creator line 3')
+  await scroll(1); await sleep(850)
+  await waitFor('parseFloat(getComputedStyle(document.querySelector(".creator-signature")).opacity) > 0.9 && document.body.innerText.includes("MAH") && document.body.innerText.toLowerCase().includes("mohseen ali hawaldar") && !document.body.innerText.toUpperCase().includes("ARCLUNOR")', 'creator signature MAH visible')
   if (process.env.CINEMA_SCREENSHOT_DIR) {
     await evaluate('document.querySelector(".lab header button")?.click()')
-    await waitFor('!document.querySelector(".lab")', 'close lab for finale shot')
+    await waitFor('!document.querySelector(".lab")', 'close lab for creator shot')
     const shot = await send('Page.captureScreenshot', { format: 'png' })
-    writeFileSync(path.join(process.env.CINEMA_SCREENSHOT_DIR, 'final-horizon.png'), Buffer.from(shot.data, 'base64'))
+    writeFileSync(path.join(process.env.CINEMA_SCREENSHOT_DIR, 'chapter-6-mah.png'), Buffer.from(shot.data, 'base64'))
     await evaluate('window.dispatchEvent(new KeyboardEvent("keydown",{key:"p"}))')
     await waitFor('!!document.querySelector(".lab select")', 'reopen lab')
   }
   await evaluate('document.querySelector(".restart-link").click()')
   await until(async () => (await evaluate('scrollY')) < 10, 'restart returns to top')
 
-  // Test failed-frame recovery on a fresh scene jump.
-  await evaluate('window.failFrame = "/chapter4/sequences/01-desert-journey/150/frame-0075.webp"')
-  await scroll(0.59); await sleep(400)
+  // Test failed-frame recovery on a fresh scene jump in 60-frame mode.
+  await evaluate('window.failFrame = "/chapter4/sequences/01-desert-journey/60/frame-0030.webp"')
+  await scroll(0.52); await sleep(400)
   await until(() => evaluate('window.failedOnce === true'), 'injected frame failure')
   await sleep(1700); await settle('failed-frame recovery')
   assert.ok(await evaluate('window.visibleFrame()'), 'visible frame after recovery')
@@ -201,8 +210,8 @@ try {
     assert.equal(await evaluate('scrollY'), before)
     assert.ok(await evaluate('window.visibleFrame()'))
   }
-  await scroll(.81); await sleep(900); await settle('native scene handoff')
-  await choose('150'); await sleep(400)
+  await scroll(.71); await sleep(900); await settle('native scene handoff')
+  await choose('60'); await sleep(400)
   await waitFor('!document.querySelector("video").hasAttribute("src")', 'video released')
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 810, deviceScaleFactor: 2, mobile: false })
   await scroll(.5)
@@ -212,21 +221,44 @@ try {
   await slider(1, 18)
   await waitFor('Math.abs(scrollY / (document.documentElement.scrollHeight-innerHeight) - .5) < .02 && document.documentElement.scrollHeight > 18 * innerHeight', 'scroll distance preserves normalized position')
   await slider(2, .75)
-  await waitFor('document.querySelector("canvas").width === Math.round(document.querySelector(".stage").clientWidth * .75)', 'live DPR control')
+  await waitFor('document.querySelector("canvas").width === Math.round(document.documentElement.clientWidth * .75)', 'live DPR control')
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await waitFor('window.liveBitmaps === 0 && document.querySelector("canvas").style.opacity === "0" && document.querySelector(".poster").naturalWidth > 0', 'reduced-motion poster and cache cleanup')
   await evaluate('document.querySelector(".lab .check input").click()')
   await waitFor('window.liveBitmaps > 0 && window.visibleFrame()', 'explicit motion preview')
   await send('Emulation.setEmulatedMedia', normalMotion)
   await waitFor('window.visibleFrame()', 'resume after reduced motion')
+
+  // Comprehensive production preview verification.
+  await send('Emulation.clearDeviceMetricsOverride')
   await send('Page.navigate', { url: prod + '/?lab' })
   await waitFor('!!document.querySelector(".stage") && window.visibleFrame() && location.port === ' + JSON.stringify(new URL(prod).port), 'production experience')
+  await sleep(600)
+  const prodInitial = await evaluate(`(() => {
+    const nav = performance.getEntriesByType('navigation')[0];
+    const res = performance.getEntriesByType('resource');
+    const totalEncoded = (nav?.encodedBodySize ?? 0) + res.reduce((s, r) => s + (r.encodedBodySize || 0), 0);
+    const frameCount = res.filter(r => r.name.includes('/sequences/')).length;
+    return { totalEncoded, resources: res.length, frameCount };
+  })()`)
+  console.log('Production initial load:', prodInitial)
   await evaluate('window.dispatchEvent(new KeyboardEvent("keydown",{key:"p"}))')
   await sleep(300)
   assert.equal(await evaluate('!!document.querySelector(".lab")'), false)
-  assert.ok(requests.some(url => url.includes('/02-final-horizon/150/')), 'final horizon sequence fetched')
+  for (let i = 0; i < 6; i++) {
+    await evaluate(`document.querySelectorAll(".chapter-nav button")[${i}].click()`)
+    await until(async () => (await evaluate('document.querySelector(".chapter-nav span")?.textContent')) === 'Chapter ' + ['I','II','III','IV','V','VI'][i], 'prod nav chapter ' + (i + 1))
+    await sleep(600)
+  }
+  await scroll(1); await sleep(800)
+  await waitFor('document.body.innerText.includes("MAH") && document.body.innerText.toLowerCase().includes("mohseen ali hawaldar") && !document.body.innerText.toUpperCase().includes("ARCLUNOR")', 'prod creator reveal')
+  await evaluate('document.querySelector(".restart-link").click()')
+  await waitFor('scrollY < 10 && window.visibleFrame()', 'prod restart returns to top')
+  assert.ok(requests.some(url => url.includes('/02-final-horizon/60/')), 'final horizon 60f sequence fetched')
+  assert.ok(!requests.some(url => url.startsWith(prod) && url.includes('/150/')), 'production does not fetch 150f sequences')
+  assert.deepEqual(failedResponses, [], 'no unexpected HTTP >= 400 responses')
   assert.deepEqual(errors, [])
-  console.log('Chapter nav, finale, recovery, resize, reduced motion, cleanup, production lab exclusion: passed.')
+  console.log('6-chapter nav, Chapter VI MAH, recovery, resize, reduced motion, cleanup, production verification: passed.')
 } catch (error) {
   if (socket?.readyState === WebSocket.OPEN) console.error(await evaluate('({url:location.href,text:document.body.innerText.slice(0,2200),canvas:document.querySelector("canvas")?.style.opacity})'), errors, requests.slice(-10))
   throw error

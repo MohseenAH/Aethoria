@@ -1,3 +1,4 @@
+import { CREATOR_CHAPTER } from './chapters'
 import { videoRenderer } from './video'
 import type { ChapterMedia, Renderer, Sequence } from './media'
 
@@ -15,7 +16,7 @@ export interface SceneWindow {
 }
 
 export function buildJourneyWindows(media: ChapterMedia[]): SceneWindow[] {
-  const totalWeight = media.reduce((sum, item) => sum + item.config.scrollWeight, 0)
+  const totalWeight = media.reduce((sum, item) => sum + item.config.scrollWeight, 0) + CREATOR_CHAPTER.scrollWeight
   let timeCursor = 0
   let scrollCursor = 0
   return media.map((item, sceneIndex) => {
@@ -28,7 +29,7 @@ export function buildJourneyWindows(media: ChapterMedia[]): SceneWindow[] {
     timeCursor = endTime
     const scrollSpan = item.config.scrollWeight / totalWeight
     const scrollStart = scrollCursor
-    const scrollEnd = sceneIndex === media.length - 1 ? 1 : scrollStart + scrollSpan
+    const scrollEnd = scrollStart + scrollSpan
     scrollCursor = scrollEnd
     return {
       sceneIndex,
@@ -47,6 +48,20 @@ export function buildJourneyWindows(media: ChapterMedia[]): SceneWindow[] {
 
 export function scrollToScenePosition(playhead: number, windows: SceneWindow[]) {
   const clamped = Math.min(1, Math.max(0, playhead))
+  const lastWindow = windows[windows.length - 1]
+  if (clamped > lastWindow.scrollEnd) {
+    const epilogueSpan = Math.max(0.001, 1 - lastWindow.scrollEnd)
+    const epilogueProgress = Math.min(1, Math.max(0, (clamped - lastWindow.scrollEnd) / epilogueSpan))
+    return {
+      window: lastWindow,
+      rawFraction: 1,
+      motionFraction: 1,
+      localTime: lastWindow.lastFrameTime,
+      journeyTime: lastWindow.startTime + lastWindow.lastFrameTime,
+      epilogueProgress,
+      chapterIndex: epilogueProgress >= 0.08 ? CREATOR_CHAPTER.chapterIndex : lastWindow.chapterIndex,
+    }
+  }
   const w = windows.find((win, i) => clamped <= win.scrollEnd || i === windows.length - 1)!
   const span = w.scrollEnd - w.scrollStart
   const rawFraction = span > 0 ? Math.min(1, Math.max(0, (clamped - w.scrollStart) / span)) : 0
@@ -59,6 +74,8 @@ export function scrollToScenePosition(playhead: number, windows: SceneWindow[]) 
     motionFraction,
     localTime,
     journeyTime: w.startTime + localTime,
+    epilogueProgress: 0,
+    chapterIndex: w.chapterIndex,
   }
 }
 
@@ -67,6 +84,12 @@ export function sceneProgressToScroll(sceneIndex: number, localFraction: number,
   const activeSpan = Math.max(0.001, 1 - w.holdRatio)
   const clamped = Math.min(1, Math.max(0, localFraction))
   return w.scrollStart + clamped * activeSpan * (w.scrollEnd - w.scrollStart)
+}
+
+export function epilogueProgressToScroll(epilogueFraction: number, windows: SceneWindow[]) {
+  const epilogueStart = windows[windows.length - 1].scrollEnd
+  const clamped = Math.min(1, Math.max(0, epilogueFraction))
+  return epilogueStart + clamped * (1 - epilogueStart)
 }
 
 export function activeBoundaryVeil(journeyTime: number, media: ChapterMedia[], windows: SceneWindow[]) {

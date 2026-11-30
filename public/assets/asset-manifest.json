@@ -2392,6 +2392,501 @@
       "sourcePath": "assets-source/chapter1/videos/02-approach.mp4",
       "sourceUrl": "/assets/chapter1/videos/02-approach.mp4",
       "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 5856160,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0001.webp",
+          "sizeBytes": 110212,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0002.webp",
+          "sizeBytes": 106226,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0003.webp",
+          "sizeBytes": 106996,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0004.webp",
+          "sizeBytes": 109144,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0005.webp",
+          "sizeBytes": 110632,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0006.webp",
+          "sizeBytes": 110828,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0007.webp",
+          "sizeBytes": 111000,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0008.webp",
+          "sizeBytes": 109876,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0009.webp",
+          "sizeBytes": 100764,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0010.webp",
+          "sizeBytes": 97030,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0011.webp",
+          "sizeBytes": 91296,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0012.webp",
+          "sizeBytes": 84754,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0013.webp",
+          "sizeBytes": 91350,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0014.webp",
+          "sizeBytes": 93562,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0015.webp",
+          "sizeBytes": 95624,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0016.webp",
+          "sizeBytes": 98178,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0017.webp",
+          "sizeBytes": 99448,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0018.webp",
+          "sizeBytes": 97956,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0019.webp",
+          "sizeBytes": 98640,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0020.webp",
+          "sizeBytes": 98662,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0021.webp",
+          "sizeBytes": 97812,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0022.webp",
+          "sizeBytes": 98382,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0023.webp",
+          "sizeBytes": 98442,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0024.webp",
+          "sizeBytes": 98394,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0025.webp",
+          "sizeBytes": 98678,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0026.webp",
+          "sizeBytes": 97726,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0027.webp",
+          "sizeBytes": 97808,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0028.webp",
+          "sizeBytes": 97408,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0029.webp",
+          "sizeBytes": 98062,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0030.webp",
+          "sizeBytes": 97108,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0031.webp",
+          "sizeBytes": 97134,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0032.webp",
+          "sizeBytes": 96614,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0033.webp",
+          "sizeBytes": 98360,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0034.webp",
+          "sizeBytes": 96778,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0035.webp",
+          "sizeBytes": 97594,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0036.webp",
+          "sizeBytes": 96232,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0037.webp",
+          "sizeBytes": 96098,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0038.webp",
+          "sizeBytes": 95760,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0039.webp",
+          "sizeBytes": 94790,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0040.webp",
+          "sizeBytes": 95458,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0041.webp",
+          "sizeBytes": 94658,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0042.webp",
+          "sizeBytes": 94954,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0043.webp",
+          "sizeBytes": 95082,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0044.webp",
+          "sizeBytes": 95226,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0045.webp",
+          "sizeBytes": 95164,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0046.webp",
+          "sizeBytes": 95180,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0047.webp",
+          "sizeBytes": 95160,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0048.webp",
+          "sizeBytes": 96148,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0049.webp",
+          "sizeBytes": 95462,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0050.webp",
+          "sizeBytes": 93998,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0051.webp",
+          "sizeBytes": 94282,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0052.webp",
+          "sizeBytes": 94352,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0053.webp",
+          "sizeBytes": 94918,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0054.webp",
+          "sizeBytes": 94822,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0055.webp",
+          "sizeBytes": 94230,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0056.webp",
+          "sizeBytes": 93972,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0057.webp",
+          "sizeBytes": 94248,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0058.webp",
+          "sizeBytes": 92490,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0059.webp",
+          "sizeBytes": 92750,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0060.webp",
+          "sizeBytes": 92248,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter1/sequences/02-approach/60/frame-0060.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "assets-source/chapter1/videos/02-approach.mp4",
+      "sourceUrl": "/assets/chapter1/videos/02-approach.mp4",
+      "timeBase": "1/90000",
       "targetCount": 150,
       "frameCount": 150,
       "width": 1280,
@@ -3604,6 +4099,501 @@
       "sourcePath": "assets-source/chapter2/videos/03-interior.mp4",
       "sourceUrl": "/assets/chapter2/videos/03-interior.mp4",
       "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 5593194,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0001.webp",
+          "sizeBytes": 116852,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0002.webp",
+          "sizeBytes": 120622,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0003.webp",
+          "sizeBytes": 117452,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0004.webp",
+          "sizeBytes": 118664,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0005.webp",
+          "sizeBytes": 115208,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0006.webp",
+          "sizeBytes": 115078,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0007.webp",
+          "sizeBytes": 110228,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0008.webp",
+          "sizeBytes": 111308,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0009.webp",
+          "sizeBytes": 106816,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0010.webp",
+          "sizeBytes": 108146,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0011.webp",
+          "sizeBytes": 102306,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0012.webp",
+          "sizeBytes": 101806,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0013.webp",
+          "sizeBytes": 100166,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0014.webp",
+          "sizeBytes": 100200,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0015.webp",
+          "sizeBytes": 98812,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0016.webp",
+          "sizeBytes": 98552,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0017.webp",
+          "sizeBytes": 100122,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0018.webp",
+          "sizeBytes": 100882,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0019.webp",
+          "sizeBytes": 96446,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0020.webp",
+          "sizeBytes": 94986,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0021.webp",
+          "sizeBytes": 89686,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0022.webp",
+          "sizeBytes": 88604,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0023.webp",
+          "sizeBytes": 84456,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0024.webp",
+          "sizeBytes": 82952,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0025.webp",
+          "sizeBytes": 79956,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0026.webp",
+          "sizeBytes": 78084,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0027.webp",
+          "sizeBytes": 73748,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0028.webp",
+          "sizeBytes": 71198,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0029.webp",
+          "sizeBytes": 65468,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0030.webp",
+          "sizeBytes": 61620,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0031.webp",
+          "sizeBytes": 55584,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0032.webp",
+          "sizeBytes": 49492,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0033.webp",
+          "sizeBytes": 50358,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0034.webp",
+          "sizeBytes": 47194,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0035.webp",
+          "sizeBytes": 47340,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0036.webp",
+          "sizeBytes": 47260,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0037.webp",
+          "sizeBytes": 48786,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0038.webp",
+          "sizeBytes": 51060,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0039.webp",
+          "sizeBytes": 54668,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0040.webp",
+          "sizeBytes": 60804,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0041.webp",
+          "sizeBytes": 72314,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0042.webp",
+          "sizeBytes": 82332,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0043.webp",
+          "sizeBytes": 92734,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0044.webp",
+          "sizeBytes": 103584,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0045.webp",
+          "sizeBytes": 111080,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0046.webp",
+          "sizeBytes": 111398,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0047.webp",
+          "sizeBytes": 115452,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0048.webp",
+          "sizeBytes": 115554,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0049.webp",
+          "sizeBytes": 116198,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0050.webp",
+          "sizeBytes": 116000,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0051.webp",
+          "sizeBytes": 115770,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0052.webp",
+          "sizeBytes": 115938,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0053.webp",
+          "sizeBytes": 116638,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0054.webp",
+          "sizeBytes": 114946,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0055.webp",
+          "sizeBytes": 114234,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0056.webp",
+          "sizeBytes": 112530,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0057.webp",
+          "sizeBytes": 112506,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0058.webp",
+          "sizeBytes": 111044,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0059.webp",
+          "sizeBytes": 110494,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0060.webp",
+          "sizeBytes": 109478,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter2/sequences/03-interior/60/frame-0060.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "assets-source/chapter2/videos/03-interior.mp4",
+      "sourceUrl": "/assets/chapter2/videos/03-interior.mp4",
+      "timeBase": "1/90000",
       "targetCount": 150,
       "frameCount": 150,
       "width": 1280,
@@ -4809,6 +5799,501 @@
           "sourcePts": 896250,
           "timestampSeconds": 9.958333,
           "url": "/assets/prepared/4132d813f72526f876e5/chapter2/sequences/03-interior/150/frame-0150.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "public/assets/chapter3/videos/01-palace-approach.mp4",
+      "sourceUrl": "/assets/chapter3/videos/01-palace-approach.mp4",
+      "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 5286744,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0001.webp",
+          "sizeBytes": 97654,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0002.webp",
+          "sizeBytes": 95882,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0003.webp",
+          "sizeBytes": 95570,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0004.webp",
+          "sizeBytes": 96334,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0005.webp",
+          "sizeBytes": 96186,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0006.webp",
+          "sizeBytes": 97544,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0007.webp",
+          "sizeBytes": 96722,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0008.webp",
+          "sizeBytes": 95712,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0009.webp",
+          "sizeBytes": 95462,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0010.webp",
+          "sizeBytes": 96872,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0011.webp",
+          "sizeBytes": 92654,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0012.webp",
+          "sizeBytes": 93122,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0013.webp",
+          "sizeBytes": 93916,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0014.webp",
+          "sizeBytes": 92006,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0015.webp",
+          "sizeBytes": 91704,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0016.webp",
+          "sizeBytes": 92492,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0017.webp",
+          "sizeBytes": 92978,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0018.webp",
+          "sizeBytes": 91428,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0019.webp",
+          "sizeBytes": 91050,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0020.webp",
+          "sizeBytes": 91264,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0021.webp",
+          "sizeBytes": 90802,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0022.webp",
+          "sizeBytes": 90304,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0023.webp",
+          "sizeBytes": 89746,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0024.webp",
+          "sizeBytes": 89062,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0025.webp",
+          "sizeBytes": 89222,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0026.webp",
+          "sizeBytes": 88024,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0027.webp",
+          "sizeBytes": 86598,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0028.webp",
+          "sizeBytes": 86356,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0029.webp",
+          "sizeBytes": 86100,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0030.webp",
+          "sizeBytes": 85172,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0031.webp",
+          "sizeBytes": 86354,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0032.webp",
+          "sizeBytes": 85014,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0033.webp",
+          "sizeBytes": 85574,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0034.webp",
+          "sizeBytes": 84284,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0035.webp",
+          "sizeBytes": 83984,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0036.webp",
+          "sizeBytes": 83382,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0037.webp",
+          "sizeBytes": 84736,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0038.webp",
+          "sizeBytes": 83658,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0039.webp",
+          "sizeBytes": 83410,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0040.webp",
+          "sizeBytes": 84050,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0041.webp",
+          "sizeBytes": 83270,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0042.webp",
+          "sizeBytes": 83322,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0043.webp",
+          "sizeBytes": 84420,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0044.webp",
+          "sizeBytes": 85086,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0045.webp",
+          "sizeBytes": 85102,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0046.webp",
+          "sizeBytes": 84736,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0047.webp",
+          "sizeBytes": 84980,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0048.webp",
+          "sizeBytes": 83328,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0049.webp",
+          "sizeBytes": 83950,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0050.webp",
+          "sizeBytes": 81626,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0051.webp",
+          "sizeBytes": 81162,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0052.webp",
+          "sizeBytes": 83534,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0053.webp",
+          "sizeBytes": 81842,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0054.webp",
+          "sizeBytes": 82714,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0055.webp",
+          "sizeBytes": 82870,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0056.webp",
+          "sizeBytes": 82302,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0057.webp",
+          "sizeBytes": 83324,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0058.webp",
+          "sizeBytes": 85674,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0059.webp",
+          "sizeBytes": 84618,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0060.webp",
+          "sizeBytes": 86500,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/01-palace-approach/60/frame-0060.webp"
         }
       ]
     },
@@ -6031,6 +7516,501 @@
       "sourcePath": "public/assets/chapter3/videos/02-throne-approach.mp4",
       "sourceUrl": "/assets/chapter3/videos/02-throne-approach.mp4",
       "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 5234072,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0001.webp",
+          "sizeBytes": 99998,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0002.webp",
+          "sizeBytes": 95346,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0003.webp",
+          "sizeBytes": 92632,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0004.webp",
+          "sizeBytes": 92622,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0005.webp",
+          "sizeBytes": 92914,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0006.webp",
+          "sizeBytes": 94430,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0007.webp",
+          "sizeBytes": 93954,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0008.webp",
+          "sizeBytes": 94412,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0009.webp",
+          "sizeBytes": 95162,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0010.webp",
+          "sizeBytes": 93522,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0011.webp",
+          "sizeBytes": 91742,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0012.webp",
+          "sizeBytes": 91388,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0013.webp",
+          "sizeBytes": 90802,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0014.webp",
+          "sizeBytes": 89740,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0015.webp",
+          "sizeBytes": 89064,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0016.webp",
+          "sizeBytes": 90254,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0017.webp",
+          "sizeBytes": 87528,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0018.webp",
+          "sizeBytes": 86686,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0019.webp",
+          "sizeBytes": 85644,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0020.webp",
+          "sizeBytes": 85556,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0021.webp",
+          "sizeBytes": 85656,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0022.webp",
+          "sizeBytes": 84672,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0023.webp",
+          "sizeBytes": 85062,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0024.webp",
+          "sizeBytes": 84370,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0025.webp",
+          "sizeBytes": 86040,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0026.webp",
+          "sizeBytes": 84138,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0027.webp",
+          "sizeBytes": 83498,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0028.webp",
+          "sizeBytes": 84306,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0029.webp",
+          "sizeBytes": 83554,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0030.webp",
+          "sizeBytes": 82696,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0031.webp",
+          "sizeBytes": 85054,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0032.webp",
+          "sizeBytes": 85646,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0033.webp",
+          "sizeBytes": 86352,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0034.webp",
+          "sizeBytes": 84148,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0035.webp",
+          "sizeBytes": 82454,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0036.webp",
+          "sizeBytes": 84860,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0037.webp",
+          "sizeBytes": 83020,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0038.webp",
+          "sizeBytes": 81192,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0039.webp",
+          "sizeBytes": 81764,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0040.webp",
+          "sizeBytes": 81750,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0041.webp",
+          "sizeBytes": 82416,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0042.webp",
+          "sizeBytes": 81556,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0043.webp",
+          "sizeBytes": 82444,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0044.webp",
+          "sizeBytes": 81824,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0045.webp",
+          "sizeBytes": 81300,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0046.webp",
+          "sizeBytes": 81490,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0047.webp",
+          "sizeBytes": 81080,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0048.webp",
+          "sizeBytes": 82514,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0049.webp",
+          "sizeBytes": 84176,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0050.webp",
+          "sizeBytes": 85568,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0051.webp",
+          "sizeBytes": 86646,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0052.webp",
+          "sizeBytes": 88810,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0053.webp",
+          "sizeBytes": 89084,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0054.webp",
+          "sizeBytes": 89472,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0055.webp",
+          "sizeBytes": 90776,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0056.webp",
+          "sizeBytes": 90698,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0057.webp",
+          "sizeBytes": 90180,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0058.webp",
+          "sizeBytes": 90384,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0059.webp",
+          "sizeBytes": 89714,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0060.webp",
+          "sizeBytes": 90312,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter3/sequences/02-throne-approach/60/frame-0060.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "public/assets/chapter3/videos/02-throne-approach.mp4",
+      "sourceUrl": "/assets/chapter3/videos/02-throne-approach.mp4",
+      "timeBase": "1/90000",
       "targetCount": 150,
       "frameCount": 150,
       "maxWidth": 1280,
@@ -7239,6 +9219,501 @@
           "sourcePts": 896250,
           "timestampSeconds": 9.958333,
           "url": "/assets/prepared/285814a9e8d3a10f809b/chapter3/sequences/02-throne-approach/150/frame-0150.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "public/assets/chapter4/videos/01-desert-journey.mp4",
+      "sourceUrl": "/assets/chapter4/videos/01-desert-journey.mp4",
+      "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 5331398,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0001.webp",
+          "sizeBytes": 103242,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0002.webp",
+          "sizeBytes": 101294,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0003.webp",
+          "sizeBytes": 99006,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0004.webp",
+          "sizeBytes": 98736,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0005.webp",
+          "sizeBytes": 97744,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0006.webp",
+          "sizeBytes": 98036,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0007.webp",
+          "sizeBytes": 98294,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0008.webp",
+          "sizeBytes": 98756,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0009.webp",
+          "sizeBytes": 98124,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0010.webp",
+          "sizeBytes": 97276,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0011.webp",
+          "sizeBytes": 95538,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0012.webp",
+          "sizeBytes": 94544,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0013.webp",
+          "sizeBytes": 94484,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0014.webp",
+          "sizeBytes": 92212,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0015.webp",
+          "sizeBytes": 91590,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0016.webp",
+          "sizeBytes": 93678,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0017.webp",
+          "sizeBytes": 92226,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0018.webp",
+          "sizeBytes": 93150,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0019.webp",
+          "sizeBytes": 91866,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0020.webp",
+          "sizeBytes": 91026,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0021.webp",
+          "sizeBytes": 91456,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0022.webp",
+          "sizeBytes": 89172,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0023.webp",
+          "sizeBytes": 89518,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0024.webp",
+          "sizeBytes": 88776,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0025.webp",
+          "sizeBytes": 88024,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0026.webp",
+          "sizeBytes": 86214,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0027.webp",
+          "sizeBytes": 86136,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0028.webp",
+          "sizeBytes": 85658,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0029.webp",
+          "sizeBytes": 85604,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0030.webp",
+          "sizeBytes": 85610,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0031.webp",
+          "sizeBytes": 86460,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0032.webp",
+          "sizeBytes": 85400,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0033.webp",
+          "sizeBytes": 84740,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0034.webp",
+          "sizeBytes": 84582,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0035.webp",
+          "sizeBytes": 83072,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0036.webp",
+          "sizeBytes": 82836,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0037.webp",
+          "sizeBytes": 83098,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0038.webp",
+          "sizeBytes": 83018,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0039.webp",
+          "sizeBytes": 82776,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0040.webp",
+          "sizeBytes": 83156,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0041.webp",
+          "sizeBytes": 82180,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0042.webp",
+          "sizeBytes": 82598,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0043.webp",
+          "sizeBytes": 83744,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0044.webp",
+          "sizeBytes": 84668,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0045.webp",
+          "sizeBytes": 85464,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0046.webp",
+          "sizeBytes": 84254,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0047.webp",
+          "sizeBytes": 84254,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0048.webp",
+          "sizeBytes": 86260,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0049.webp",
+          "sizeBytes": 85632,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0050.webp",
+          "sizeBytes": 84810,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0051.webp",
+          "sizeBytes": 85136,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0052.webp",
+          "sizeBytes": 85632,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0053.webp",
+          "sizeBytes": 85992,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0054.webp",
+          "sizeBytes": 85146,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0055.webp",
+          "sizeBytes": 84876,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0056.webp",
+          "sizeBytes": 85534,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0057.webp",
+          "sizeBytes": 85452,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0058.webp",
+          "sizeBytes": 84922,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0059.webp",
+          "sizeBytes": 83754,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0060.webp",
+          "sizeBytes": 84962,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/01-desert-journey/60/frame-0060.webp"
         }
       ]
     },
@@ -8461,6 +10936,501 @@
       "sourcePath": "public/assets/chapter4/videos/02-desert-relic-approach.mp4",
       "sourceUrl": "/assets/chapter4/videos/02-desert-relic-approach.mp4",
       "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 4092162,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0001.webp",
+          "sizeBytes": 78270,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0002.webp",
+          "sizeBytes": 76834,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0003.webp",
+          "sizeBytes": 76400,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0004.webp",
+          "sizeBytes": 75604,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0005.webp",
+          "sizeBytes": 75478,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0006.webp",
+          "sizeBytes": 76142,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0007.webp",
+          "sizeBytes": 75994,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0008.webp",
+          "sizeBytes": 75438,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0009.webp",
+          "sizeBytes": 75748,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0010.webp",
+          "sizeBytes": 76468,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0011.webp",
+          "sizeBytes": 75058,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0012.webp",
+          "sizeBytes": 74738,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0013.webp",
+          "sizeBytes": 74940,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0014.webp",
+          "sizeBytes": 73940,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0015.webp",
+          "sizeBytes": 73824,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0016.webp",
+          "sizeBytes": 75102,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0017.webp",
+          "sizeBytes": 75048,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0018.webp",
+          "sizeBytes": 73196,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0019.webp",
+          "sizeBytes": 72828,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0020.webp",
+          "sizeBytes": 72252,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0021.webp",
+          "sizeBytes": 71946,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0022.webp",
+          "sizeBytes": 71770,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0023.webp",
+          "sizeBytes": 71350,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0024.webp",
+          "sizeBytes": 70998,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0025.webp",
+          "sizeBytes": 70712,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0026.webp",
+          "sizeBytes": 69338,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0027.webp",
+          "sizeBytes": 66394,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0028.webp",
+          "sizeBytes": 67450,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0029.webp",
+          "sizeBytes": 67350,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0030.webp",
+          "sizeBytes": 67274,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0031.webp",
+          "sizeBytes": 66722,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0032.webp",
+          "sizeBytes": 65866,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0033.webp",
+          "sizeBytes": 67976,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0034.webp",
+          "sizeBytes": 65776,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0035.webp",
+          "sizeBytes": 65042,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0036.webp",
+          "sizeBytes": 64332,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0037.webp",
+          "sizeBytes": 65030,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0038.webp",
+          "sizeBytes": 63818,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0039.webp",
+          "sizeBytes": 62638,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0040.webp",
+          "sizeBytes": 61344,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0041.webp",
+          "sizeBytes": 60366,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0042.webp",
+          "sizeBytes": 59598,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0043.webp",
+          "sizeBytes": 59316,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0044.webp",
+          "sizeBytes": 58630,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0045.webp",
+          "sizeBytes": 55358,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0046.webp",
+          "sizeBytes": 51416,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0047.webp",
+          "sizeBytes": 49430,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0048.webp",
+          "sizeBytes": 53466,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0049.webp",
+          "sizeBytes": 61196,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0050.webp",
+          "sizeBytes": 62202,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0051.webp",
+          "sizeBytes": 63354,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0052.webp",
+          "sizeBytes": 65300,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0053.webp",
+          "sizeBytes": 65294,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0054.webp",
+          "sizeBytes": 65334,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0055.webp",
+          "sizeBytes": 67116,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0056.webp",
+          "sizeBytes": 68734,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0057.webp",
+          "sizeBytes": 70228,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0058.webp",
+          "sizeBytes": 69766,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0059.webp",
+          "sizeBytes": 70510,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0060.webp",
+          "sizeBytes": 69120,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter4/sequences/02-desert-relic-approach/60/frame-0060.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "public/assets/chapter4/videos/02-desert-relic-approach.mp4",
+      "sourceUrl": "/assets/chapter4/videos/02-desert-relic-approach.mp4",
+      "timeBase": "1/90000",
       "targetCount": 150,
       "frameCount": 150,
       "maxWidth": 1280,
@@ -9676,6 +12646,501 @@
       "sourcePath": "public/assets/chapter5/videos/01-water-journey.mp4",
       "sourceUrl": "/assets/chapter5/videos/01-water-journey.mp4",
       "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 5478910,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0001.webp",
+          "sizeBytes": 103910,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0002.webp",
+          "sizeBytes": 99106,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0003.webp",
+          "sizeBytes": 97752,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0004.webp",
+          "sizeBytes": 99580,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0005.webp",
+          "sizeBytes": 97918,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0006.webp",
+          "sizeBytes": 97954,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0007.webp",
+          "sizeBytes": 97780,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0008.webp",
+          "sizeBytes": 97254,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0009.webp",
+          "sizeBytes": 96584,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0010.webp",
+          "sizeBytes": 96114,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0011.webp",
+          "sizeBytes": 92888,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0012.webp",
+          "sizeBytes": 91612,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0013.webp",
+          "sizeBytes": 91474,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0014.webp",
+          "sizeBytes": 90464,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0015.webp",
+          "sizeBytes": 90366,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0016.webp",
+          "sizeBytes": 92272,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0017.webp",
+          "sizeBytes": 92212,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0018.webp",
+          "sizeBytes": 90664,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0019.webp",
+          "sizeBytes": 91070,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0020.webp",
+          "sizeBytes": 90970,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0021.webp",
+          "sizeBytes": 90788,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0022.webp",
+          "sizeBytes": 90456,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0023.webp",
+          "sizeBytes": 90528,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0024.webp",
+          "sizeBytes": 89752,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0025.webp",
+          "sizeBytes": 89372,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0026.webp",
+          "sizeBytes": 88830,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0027.webp",
+          "sizeBytes": 88764,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0028.webp",
+          "sizeBytes": 89052,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0029.webp",
+          "sizeBytes": 88774,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0030.webp",
+          "sizeBytes": 88486,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0031.webp",
+          "sizeBytes": 89782,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0032.webp",
+          "sizeBytes": 89406,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0033.webp",
+          "sizeBytes": 90462,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0034.webp",
+          "sizeBytes": 90510,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0035.webp",
+          "sizeBytes": 90340,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0036.webp",
+          "sizeBytes": 89486,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0037.webp",
+          "sizeBytes": 89988,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0038.webp",
+          "sizeBytes": 87954,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0039.webp",
+          "sizeBytes": 88842,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0040.webp",
+          "sizeBytes": 88132,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0041.webp",
+          "sizeBytes": 88760,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0042.webp",
+          "sizeBytes": 88446,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0043.webp",
+          "sizeBytes": 88930,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0044.webp",
+          "sizeBytes": 89668,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0045.webp",
+          "sizeBytes": 89914,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0046.webp",
+          "sizeBytes": 89382,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0047.webp",
+          "sizeBytes": 89434,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0048.webp",
+          "sizeBytes": 90340,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0049.webp",
+          "sizeBytes": 90770,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0050.webp",
+          "sizeBytes": 89636,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0051.webp",
+          "sizeBytes": 89814,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0052.webp",
+          "sizeBytes": 89894,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0053.webp",
+          "sizeBytes": 89842,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0054.webp",
+          "sizeBytes": 89504,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0055.webp",
+          "sizeBytes": 89730,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0056.webp",
+          "sizeBytes": 89806,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0057.webp",
+          "sizeBytes": 89608,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0058.webp",
+          "sizeBytes": 89156,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0059.webp",
+          "sizeBytes": 89276,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0060.webp",
+          "sizeBytes": 89352,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/01-water-journey/60/frame-0060.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "public/assets/chapter5/videos/01-water-journey.mp4",
+      "sourceUrl": "/assets/chapter5/videos/01-water-journey.mp4",
+      "timeBase": "1/90000",
       "targetCount": 150,
       "frameCount": 150,
       "maxWidth": 1280,
@@ -10884,6 +14349,501 @@
           "sourcePts": 896250,
           "timestampSeconds": 9.958333,
           "url": "/assets/prepared/285814a9e8d3a10f809b/chapter5/sequences/01-water-journey/150/frame-0150.webp"
+        }
+      ]
+    },
+    {
+      "sourcePath": "public/assets/chapter5/videos/02-final-horizon.mp4",
+      "sourceUrl": "/assets/chapter5/videos/02-final-horizon.mp4",
+      "timeBase": "1/90000",
+      "targetCount": 60,
+      "frameCount": 60,
+      "maxWidth": 1280,
+      "quality": 80,
+      "compressionLevel": 5,
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 5325242,
+      "frames": [
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0001.webp",
+          "sizeBytes": 113774,
+          "sourceFrameIndex": 0,
+          "sourcePts": 0,
+          "timestampSeconds": 0,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0001.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0002.webp",
+          "sizeBytes": 111716,
+          "sourceFrameIndex": 4,
+          "sourcePts": 15000,
+          "timestampSeconds": 0.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0002.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0003.webp",
+          "sizeBytes": 110806,
+          "sourceFrameIndex": 8,
+          "sourcePts": 30000,
+          "timestampSeconds": 0.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0003.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0004.webp",
+          "sizeBytes": 110412,
+          "sourceFrameIndex": 12,
+          "sourcePts": 45000,
+          "timestampSeconds": 0.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0004.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0005.webp",
+          "sizeBytes": 110242,
+          "sourceFrameIndex": 16,
+          "sourcePts": 60000,
+          "timestampSeconds": 0.666667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0005.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0006.webp",
+          "sizeBytes": 110510,
+          "sourceFrameIndex": 20,
+          "sourcePts": 75000,
+          "timestampSeconds": 0.833333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0006.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0007.webp",
+          "sizeBytes": 110040,
+          "sourceFrameIndex": 24,
+          "sourcePts": 90000,
+          "timestampSeconds": 1,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0007.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0008.webp",
+          "sizeBytes": 109386,
+          "sourceFrameIndex": 28,
+          "sourcePts": 105000,
+          "timestampSeconds": 1.166667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0008.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0009.webp",
+          "sizeBytes": 109694,
+          "sourceFrameIndex": 32,
+          "sourcePts": 120000,
+          "timestampSeconds": 1.333333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0009.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0010.webp",
+          "sizeBytes": 109914,
+          "sourceFrameIndex": 36,
+          "sourcePts": 135000,
+          "timestampSeconds": 1.5,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0010.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0011.webp",
+          "sizeBytes": 105516,
+          "sourceFrameIndex": 41,
+          "sourcePts": 153750,
+          "timestampSeconds": 1.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0011.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0012.webp",
+          "sizeBytes": 105202,
+          "sourceFrameIndex": 45,
+          "sourcePts": 168750,
+          "timestampSeconds": 1.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0012.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0013.webp",
+          "sizeBytes": 104428,
+          "sourceFrameIndex": 49,
+          "sourcePts": 183750,
+          "timestampSeconds": 2.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0013.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0014.webp",
+          "sizeBytes": 103498,
+          "sourceFrameIndex": 53,
+          "sourcePts": 198750,
+          "timestampSeconds": 2.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0014.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0015.webp",
+          "sizeBytes": 103012,
+          "sourceFrameIndex": 57,
+          "sourcePts": 213750,
+          "timestampSeconds": 2.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0015.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0016.webp",
+          "sizeBytes": 103620,
+          "sourceFrameIndex": 61,
+          "sourcePts": 228750,
+          "timestampSeconds": 2.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0016.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0017.webp",
+          "sizeBytes": 102106,
+          "sourceFrameIndex": 65,
+          "sourcePts": 243750,
+          "timestampSeconds": 2.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0017.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0018.webp",
+          "sizeBytes": 99532,
+          "sourceFrameIndex": 69,
+          "sourcePts": 258750,
+          "timestampSeconds": 2.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0018.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0019.webp",
+          "sizeBytes": 98444,
+          "sourceFrameIndex": 73,
+          "sourcePts": 273750,
+          "timestampSeconds": 3.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0019.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0020.webp",
+          "sizeBytes": 97628,
+          "sourceFrameIndex": 77,
+          "sourcePts": 288750,
+          "timestampSeconds": 3.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0020.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0021.webp",
+          "sizeBytes": 97414,
+          "sourceFrameIndex": 81,
+          "sourcePts": 303750,
+          "timestampSeconds": 3.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0021.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0022.webp",
+          "sizeBytes": 97712,
+          "sourceFrameIndex": 85,
+          "sourcePts": 318750,
+          "timestampSeconds": 3.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0022.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0023.webp",
+          "sizeBytes": 94712,
+          "sourceFrameIndex": 89,
+          "sourcePts": 333750,
+          "timestampSeconds": 3.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0023.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0024.webp",
+          "sizeBytes": 91278,
+          "sourceFrameIndex": 93,
+          "sourcePts": 348750,
+          "timestampSeconds": 3.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0024.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0025.webp",
+          "sizeBytes": 88152,
+          "sourceFrameIndex": 97,
+          "sourcePts": 363750,
+          "timestampSeconds": 4.041667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0025.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0026.webp",
+          "sizeBytes": 82674,
+          "sourceFrameIndex": 101,
+          "sourcePts": 378750,
+          "timestampSeconds": 4.208333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0026.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0027.webp",
+          "sizeBytes": 78502,
+          "sourceFrameIndex": 105,
+          "sourcePts": 393750,
+          "timestampSeconds": 4.375,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0027.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0028.webp",
+          "sizeBytes": 76612,
+          "sourceFrameIndex": 109,
+          "sourcePts": 408750,
+          "timestampSeconds": 4.541667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0028.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0029.webp",
+          "sizeBytes": 74202,
+          "sourceFrameIndex": 113,
+          "sourcePts": 423750,
+          "timestampSeconds": 4.708333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0029.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0030.webp",
+          "sizeBytes": 71462,
+          "sourceFrameIndex": 117,
+          "sourcePts": 438750,
+          "timestampSeconds": 4.875,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0030.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0031.webp",
+          "sizeBytes": 69646,
+          "sourceFrameIndex": 122,
+          "sourcePts": 457500,
+          "timestampSeconds": 5.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0031.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0032.webp",
+          "sizeBytes": 63596,
+          "sourceFrameIndex": 126,
+          "sourcePts": 472500,
+          "timestampSeconds": 5.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0032.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0033.webp",
+          "sizeBytes": 59218,
+          "sourceFrameIndex": 130,
+          "sourcePts": 487500,
+          "timestampSeconds": 5.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0033.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0034.webp",
+          "sizeBytes": 54494,
+          "sourceFrameIndex": 134,
+          "sourcePts": 502500,
+          "timestampSeconds": 5.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0034.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0035.webp",
+          "sizeBytes": 52166,
+          "sourceFrameIndex": 138,
+          "sourcePts": 517500,
+          "timestampSeconds": 5.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0035.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0036.webp",
+          "sizeBytes": 49470,
+          "sourceFrameIndex": 142,
+          "sourcePts": 532500,
+          "timestampSeconds": 5.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0036.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0037.webp",
+          "sizeBytes": 49332,
+          "sourceFrameIndex": 146,
+          "sourcePts": 547500,
+          "timestampSeconds": 6.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0037.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0038.webp",
+          "sizeBytes": 59128,
+          "sourceFrameIndex": 150,
+          "sourcePts": 562500,
+          "timestampSeconds": 6.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0038.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0039.webp",
+          "sizeBytes": 64420,
+          "sourceFrameIndex": 154,
+          "sourcePts": 577500,
+          "timestampSeconds": 6.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0039.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0040.webp",
+          "sizeBytes": 65480,
+          "sourceFrameIndex": 158,
+          "sourcePts": 592500,
+          "timestampSeconds": 6.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0040.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0041.webp",
+          "sizeBytes": 67298,
+          "sourceFrameIndex": 162,
+          "sourcePts": 607500,
+          "timestampSeconds": 6.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0041.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0042.webp",
+          "sizeBytes": 69704,
+          "sourceFrameIndex": 166,
+          "sourcePts": 622500,
+          "timestampSeconds": 6.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0042.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0043.webp",
+          "sizeBytes": 71548,
+          "sourceFrameIndex": 170,
+          "sourcePts": 637500,
+          "timestampSeconds": 7.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0043.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0044.webp",
+          "sizeBytes": 72030,
+          "sourceFrameIndex": 174,
+          "sourcePts": 652500,
+          "timestampSeconds": 7.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0044.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0045.webp",
+          "sizeBytes": 68326,
+          "sourceFrameIndex": 178,
+          "sourcePts": 667500,
+          "timestampSeconds": 7.416667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0045.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0046.webp",
+          "sizeBytes": 72808,
+          "sourceFrameIndex": 182,
+          "sourcePts": 682500,
+          "timestampSeconds": 7.583333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0046.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0047.webp",
+          "sizeBytes": 76568,
+          "sourceFrameIndex": 186,
+          "sourcePts": 697500,
+          "timestampSeconds": 7.75,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0047.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0048.webp",
+          "sizeBytes": 78236,
+          "sourceFrameIndex": 190,
+          "sourcePts": 712500,
+          "timestampSeconds": 7.916667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0048.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0049.webp",
+          "sizeBytes": 85282,
+          "sourceFrameIndex": 194,
+          "sourcePts": 727500,
+          "timestampSeconds": 8.083333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0049.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0050.webp",
+          "sizeBytes": 87666,
+          "sourceFrameIndex": 198,
+          "sourcePts": 742500,
+          "timestampSeconds": 8.25,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0050.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0051.webp",
+          "sizeBytes": 89690,
+          "sourceFrameIndex": 203,
+          "sourcePts": 761250,
+          "timestampSeconds": 8.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0051.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0052.webp",
+          "sizeBytes": 92466,
+          "sourceFrameIndex": 207,
+          "sourcePts": 776250,
+          "timestampSeconds": 8.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0052.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0053.webp",
+          "sizeBytes": 96736,
+          "sourceFrameIndex": 211,
+          "sourcePts": 791250,
+          "timestampSeconds": 8.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0053.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0054.webp",
+          "sizeBytes": 99204,
+          "sourceFrameIndex": 215,
+          "sourcePts": 806250,
+          "timestampSeconds": 8.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0054.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0055.webp",
+          "sizeBytes": 101872,
+          "sourceFrameIndex": 219,
+          "sourcePts": 821250,
+          "timestampSeconds": 9.125,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0055.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0056.webp",
+          "sizeBytes": 104370,
+          "sourceFrameIndex": 223,
+          "sourcePts": 836250,
+          "timestampSeconds": 9.291667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0056.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0057.webp",
+          "sizeBytes": 105996,
+          "sourceFrameIndex": 227,
+          "sourcePts": 851250,
+          "timestampSeconds": 9.458333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0057.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0058.webp",
+          "sizeBytes": 105352,
+          "sourceFrameIndex": 231,
+          "sourcePts": 866250,
+          "timestampSeconds": 9.625,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0058.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0059.webp",
+          "sizeBytes": 105768,
+          "sourceFrameIndex": 235,
+          "sourcePts": 881250,
+          "timestampSeconds": 9.791667,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0059.webp"
+        },
+        {
+          "path": "public/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0060.webp",
+          "sizeBytes": 105172,
+          "sourceFrameIndex": 239,
+          "sourcePts": 896250,
+          "timestampSeconds": 9.958333,
+          "url": "/assets/prepared/4baeae0b77bb32d44b6d/chapter5/sequences/02-final-horizon/60/frame-0060.webp"
         }
       ]
     },

@@ -21,22 +21,23 @@ const frameQuality = 80
 const compressionLevel = 5
 const stillQuality = 85
 const defaultSceneConfig = {
-  frameCounts: [150],
+  frameCounts: [60],
   maxWidth,
   quality: frameQuality,
   compressionLevel,
 }
 // Per-scene overrides keyed by public video URL (e.g. '/assets/chapter1/videos/01-reveal.mp4').
+// Keep 150-frame (and 20-frame) comparison variants configurable for dev; vite build prunes dist to production defaults.
 const sceneConfigs = {
   '/assets/chapter1/videos/01-reveal.mp4': { frameCounts: [20, 60, 150] },
-  '/assets/chapter1/videos/02-approach.mp4': { frameCounts: [150] },
-  '/assets/chapter2/videos/03-interior.mp4': { frameCounts: [150] },
-  '/assets/chapter3/videos/01-palace-approach.mp4': { frameCounts: [150] },
-  '/assets/chapter3/videos/02-throne-approach.mp4': { frameCounts: [150] },
-  '/assets/chapter4/videos/01-desert-journey.mp4': { frameCounts: [150] },
-  '/assets/chapter4/videos/02-desert-relic-approach.mp4': { frameCounts: [150] },
-  '/assets/chapter5/videos/01-water-journey.mp4': { frameCounts: [150] },
-  '/assets/chapter5/videos/02-final-horizon.mp4': { frameCounts: [150] },
+  '/assets/chapter1/videos/02-approach.mp4': { frameCounts: [60, 150] },
+  '/assets/chapter2/videos/03-interior.mp4': { frameCounts: [60, 150] },
+  '/assets/chapter3/videos/01-palace-approach.mp4': { frameCounts: [60, 150] },
+  '/assets/chapter3/videos/02-throne-approach.mp4': { frameCounts: [60, 150] },
+  '/assets/chapter4/videos/01-desert-journey.mp4': { frameCounts: [60, 150] },
+  '/assets/chapter4/videos/02-desert-relic-approach.mp4': { frameCounts: [60, 150] },
+  '/assets/chapter5/videos/01-water-journey.mp4': { frameCounts: [60, 150] },
+  '/assets/chapter5/videos/02-final-horizon.mp4': { frameCounts: [60, 150] },
 }
 const externalConfigPath = process.env.ASSET_SCENE_CONFIG
   ? path.resolve(root, process.env.ASSET_SCENE_CONFIG)

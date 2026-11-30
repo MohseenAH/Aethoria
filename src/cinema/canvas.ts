@@ -82,8 +82,8 @@ export function canvasRenderer(canvas: HTMLCanvasElement, sequence: Sequence): R
       const span = frames[hi].timestampSeconds - frames[lo].timestampSeconds
       const fraction = span ? (time - frames[lo].timestampSeconds) / span : 0
       const index = fraction < 0.5 ? lo : hi
-      const mix = settings.blend && frames[lo].scene === frames[hi].scene && fraction > 0.43 && fraction < 0.57
-        ? Math.round((fraction - 0.43) / 0.14 * 8) / 8 : -1
+      const mix = settings.blend && frames[lo].scene === frames[hi].scene && fraction > 0.38 && fraction < 0.62
+        ? Math.round((fraction - 0.38) / 0.24 * 8) / 8 : -1
       const partner = mix < 0 ? index : (index === lo ? hi : lo)
       const dir = index === previous ? direction : Math.sign(index - previous)
       if (index !== previous || dir !== direction || wanted[1] !== partner && mix >= 0) {
