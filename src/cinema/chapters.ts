@@ -14,6 +14,10 @@ export interface SceneConfig {
   label: string
   videoUrl: string
   posterPath?: string
+  focalPoint?: {
+    desktop?: [number, number]
+    portrait?: [number, number]
+  }
   defaultFrameCount: number
   cinematicFrameCount: number
   scrollWeight: number
@@ -141,6 +145,7 @@ export const SCENES: SceneConfig[] = [
     label: '01 · Reveal',
     videoUrl: '/assets/chapter1/videos/01-reveal.mp4',
     posterPath: 'assets-source/chapter1/images/01-clouds.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.5, 0.48] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -152,6 +157,7 @@ export const SCENES: SceneConfig[] = [
     label: '02 · Approach',
     videoUrl: '/assets/chapter1/videos/02-approach.mp4',
     posterPath: 'assets-source/chapter1/images/02-kingdom-aerial.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.52, 0.45] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -164,6 +170,7 @@ export const SCENES: SceneConfig[] = [
     label: '03 · Interior',
     videoUrl: '/assets/chapter2/videos/03-interior.mp4',
     posterPath: 'assets-source/chapter2/images/01-gate-interior.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.5, 0.44] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -176,6 +183,7 @@ export const SCENES: SceneConfig[] = [
     label: '04 · Palace Approach',
     videoUrl: '/assets/chapter3/videos/01-palace-approach.mp4',
     posterPath: 'public/assets/chapter3/images/01-palace-master.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.5, 0.46] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -188,6 +196,7 @@ export const SCENES: SceneConfig[] = [
     label: '05 · Throne Hall',
     videoUrl: '/assets/chapter3/videos/02-throne-approach.mp4',
     posterPath: 'public/assets/chapter3/images/03-throne-hall-master.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.5, 0.52] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -200,6 +209,7 @@ export const SCENES: SceneConfig[] = [
     label: '06 · Desert Journey',
     videoUrl: '/assets/chapter4/videos/01-desert-journey.mp4',
     posterPath: 'public/assets/chapter4/images/01-desert-master.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.5, 0.48] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -212,6 +222,7 @@ export const SCENES: SceneConfig[] = [
     label: '07 · Desert Relic',
     videoUrl: '/assets/chapter4/videos/02-desert-relic-approach.mp4',
     posterPath: 'public/assets/chapter4/images/03-desert-sanctuary.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.5, 0.52] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -224,6 +235,7 @@ export const SCENES: SceneConfig[] = [
     label: '08 · Water Journey',
     videoUrl: '/assets/chapter5/videos/01-water-journey.mp4',
     posterPath: 'public/assets/chapter5/images/01-water-master.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.5, 0.48] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1,
@@ -236,6 +248,7 @@ export const SCENES: SceneConfig[] = [
     label: '09 · Final Horizon',
     videoUrl: '/assets/chapter5/videos/02-final-horizon.mp4',
     posterPath: 'public/assets/chapter5/images/04-final-horizon.png',
+    focalPoint: { desktop: [0.5, 0.5], portrait: [0.60, 0.48] },
     defaultFrameCount: PRODUCTION_FRAME_COUNT,
     cinematicFrameCount: CINEMATIC_FRAME_COUNT,
     scrollWeight: 1.25,

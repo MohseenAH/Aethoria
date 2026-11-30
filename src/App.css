@@ -9,8 +9,8 @@
   linear-gradient(90deg, #1f302526, #61564214 48%, #24374235); }
 .off { opacity: 0; }
 
-.mast, .stage-footer { position: absolute; left: clamp(1.2rem, 4.4vw, 5rem); right: clamp(1.2rem, 4.4vw, 5rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; z-index: 4; }
-.mast { top: clamp(1.1rem, 4vh, 3.25rem); }
+.mast, .stage-footer { position: absolute; left: max(1rem, env(safe-area-inset-left), clamp(1.2rem, 4.4vw, 5rem)); right: max(1rem, env(safe-area-inset-right), clamp(1.2rem, 4.4vw, 5rem)); display: flex; align-items: center; justify-content: space-between; gap: .75rem; z-index: 4; }
+.mast { top: max(.9rem, env(safe-area-inset-top), clamp(1.1rem, 4vh, 3.25rem)); }
 .signature, .chapter-link, .discover { display: inline-flex; align-items: center; }
 .signature { gap: .8rem; font-size: 1rem; letter-spacing: .23em; padding: .35rem 0; flex-shrink: 0; }
 .sigil { position: relative; width: 1.45rem; height: 1.75rem; }
@@ -74,7 +74,7 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
 .narrative-beat { position: absolute; left: clamp(1.5rem, 6vw, 6rem); right: clamp(1.5rem, 6vw, 6rem); bottom: clamp(4.8rem, 12vh, 7.5rem); margin-inline: auto; max-width: 42ch; text-align: center; font-size: clamp(1.12rem, 1.85vw, 1.78rem); line-height: 1.4; letter-spacing: .025em; color: #f6eed9; text-shadow: 0 2px 22px #070d0fe8, 0 1px 4px #000; visibility: hidden; pointer-events: none; z-index: 2; }
 .narrative-beat.transition { font-style: italic; color: #f2dfb3; font-size: clamp(1.05rem, 1.65vw, 1.58rem); }
 
-.stage-footer { bottom: clamp(1.1rem, 4.2vh, 3rem); min-height: 2.5rem; }
+.stage-footer { bottom: max(.9rem, env(safe-area-inset-bottom), clamp(1.1rem, 4.2vh, 3rem)); min-height: 2.5rem; }
 .journey { font-size: .72rem; letter-spacing: .16em; color: #e4d7bd; margin-left: auto; display: flex; align-items: center; gap: .7rem; font-variant-numeric: tabular-nums; }
 .discover { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); flex-direction: column; gap: .85rem; font-size: .72rem; letter-spacing: .25em; white-space: nowrap; padding: .75rem 1rem 0; }
 .needle { position: relative; width: 1px; height: clamp(1rem, 3.4vh, 2.3rem); background: linear-gradient(#c5ad72a0, #dfc595); }
@@ -103,7 +103,7 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
 .creator-role { font-family: var(--sans); font-size: clamp(.68rem, .85vw, .78rem); text-transform: uppercase; letter-spacing: .26em; text-indent: .26em; color: #cbb994; margin-bottom: .3rem; }
 .creator-closing { font-size: clamp(1.05rem, 1.5vw, 1.45rem); font-style: italic; color: #e9dec2; margin-top: .2rem; }
 
-.creator-showcase { width: min(56rem, 100%); max-height: calc(100svh - 8.5rem); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; gap: clamp(.75rem, 1.8vh, 1.35rem); visibility: hidden; pointer-events: auto; padding: .5rem 0; }
+.creator-showcase { width: min(56rem, 100%); max-height: calc(100svh - 8.5rem); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; gap: clamp(.75rem, 1.8vh, 1.35rem); visibility: hidden; pointer-events: auto; padding: .5rem 0; }
 .creator-showcase::-webkit-scrollbar { display: none; }
 .creator-eyebrow { display: inline-flex; align-items: center; gap: .75rem; font: 500 .72rem var(--sans); text-transform: uppercase; letter-spacing: .28em; color: var(--gold); }
 .creator-eyebrow i { width: 1.5rem; height: 1px; background: #dfc28b77; }
@@ -132,14 +132,19 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
   .capabilities-list { grid-template-columns: 1fr; gap: .65rem; padding: .7rem 0; }
 }
 @media (max-width: 560px) {
-  .signature { font-size: .85rem; gap: .5rem; }
+  .signature { font-size: .78rem; gap: .4rem; letter-spacing: .15em; }
+  .sigil { width: 1.1rem; height: 1.35rem; }
   .kicker { letter-spacing: .2em; }
   .track { width: 1.35rem; }
   .horizon-mark { margin-bottom: 1.2rem; }
-  .chapter-nav { padding: .1rem .55rem; gap: .4rem; }
+  .mast-controls { gap: .4rem; }
+  .chapter-nav { padding: .08rem .4rem; gap: .25rem; }
   .chapter-indicator { display: none; }
-  .chapter-rail { max-width: 11.5rem; gap: .25rem; }
-  .icon-btn { width: 1.9rem; height: 1.9rem; }
+  .chapter-rail { max-width: min(7.8rem, 33vw); gap: .1rem; }
+  .chapter-rail button { min-width: 1.55rem; min-height: 2.1rem; padding: .42rem .2rem; }
+  .mast-actions { gap: .25rem; }
+  .icon-btn { width: 1.95rem; height: 1.95rem; }
+  .narrative-beat { bottom: clamp(4.75rem, 13vh, 6.5rem); font-size: clamp(1.02rem, 4.2vw, 1.3rem); }
 }
 @media (max-height: 490px) {
   .compass { width: 1.5rem; height: 1.5rem; }

@@ -241,7 +241,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 810, deviceScaleFactor: 2, mobile: false })
   await scroll(.5)
   await sleep(750)
-  assert.ok(await evaluate('window.visibleFrame() && document.querySelector("canvas").width === Math.round(document.querySelector(".stage").clientWidth * 1.5) && document.documentElement.scrollWidth <= innerWidth'), 'responsive cover')
+  assert.ok(await evaluate('window.visibleFrame() && document.querySelector("canvas").width >= Math.round(document.querySelector(".stage").clientWidth * 1.2) && document.querySelector("canvas").width <= Math.round(document.querySelector(".stage").clientWidth * 1.5) && document.documentElement.scrollWidth <= innerWidth'), 'responsive cover')
   await slider(0, 0)
   await slider(1, 18)
   await waitFor('Math.abs(scrollY / (document.documentElement.scrollHeight-innerHeight) - .5) < .02 && document.documentElement.scrollHeight > 18 * innerHeight', 'scroll distance preserves normalized position')
@@ -302,10 +302,73 @@ try {
   await waitFor('document.body.innerText.includes("MAH") && document.body.innerText.toLowerCase().includes("mohseen ali hawaldar") && document.body.innerText.includes("Your idea. Our next world.") && !document.body.innerText.toUpperCase().includes("ARCLUNOR")', 'prod creator reveal and showcase')
   await evaluate('document.querySelector(".restart-link").click()')
   await waitFor('scrollY < 10 && window.visibleFrame()', 'prod restart returns to top')
+
+  // Mobile & tablet matrix verification on production preview.
+  const mobileMatrix = [
+    { name: 'mobile-360', width: 360, height: 800, dpr: 3, mobile: true },
+    { name: 'mobile-390', width: 390, height: 844, dpr: 3, mobile: true },
+    { name: 'mobile-430', width: 430, height: 932, dpr: 3, mobile: true },
+    { name: 'tablet-portrait', width: 768, height: 1024, dpr: 2, mobile: true },
+    { name: 'tablet-landscape', width: 1024, height: 768, dpr: 2, mobile: true },
+  ]
+  for (const vp of mobileMatrix) {
+    await send('Emulation.setDeviceMetricsOverride', { width: vp.width, height: vp.height, deviceScaleFactor: vp.dpr, mobile: vp.mobile })
+    await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })
+    await send('Page.reload')
+    await waitFor('!!document.querySelector(".stage") && window.visibleFrame()', vp.name + ' ready')
+    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'), vp.name + ' no horizontal overflow')
+    assert.ok(await evaluate('window.liveBitmaps <= 10'), vp.name + ' mobile bitmap cache bounded')
+    if (vp.name === 'mobile-360') {
+      await evaluate('document.querySelector(\'[aria-controls="visitor-settings"]\').click()')
+      await waitFor('!!document.querySelector("#visitor-settings")', 'mobile settings open')
+      const fits = await evaluate('(() => { const r = document.querySelector("#visitor-settings").getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })()')
+      assert.ok(fits, 'mobile-360 settings popover fits inside viewport')
+      await evaluate('document.querySelector("#visitor-settings header button").click()')
+      await waitFor('!document.querySelector("#visitor-settings")', 'mobile settings close')
+      if (process.env.CINEMA_SCREENSHOT_DIR) {
+        const s0 = await send('Page.captureScreenshot', { format: 'png' })
+        writeFileSync(path.join(process.env.CINEMA_SCREENSHOT_DIR, 'mobile-360-opening.png'), Buffer.from(s0.data, 'base64'))
+        await scroll(0.32); await sleep(700)
+        const s3 = await send('Page.captureScreenshot', { format: 'png' })
+        writeFileSync(path.join(process.env.CINEMA_SCREENSHOT_DIR, 'mobile-360-ch3.png'), Buffer.from(s3.data, 'base64'))
+        await scroll(1); await sleep(800)
+        const s6 = await send('Page.captureScreenshot', { format: 'png' })
+        writeFileSync(path.join(process.env.CINEMA_SCREENSHOT_DIR, 'mobile-360-showcase.png'), Buffer.from(s6.data, 'base64'))
+      }
+    }
+    if (vp.name === 'mobile-390') {
+      await scroll(0.5); await sleep(650)
+      await send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 3, mobile: true })
+      await sleep(500)
+      assert.ok(await evaluate('window.visibleFrame() && document.documentElement.scrollWidth <= innerWidth'), 'orientation change landscape ok')
+    }
+  }
+
+  // Throttled mobile simulation (4x CPU + Fast 3G) on production preview.
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true })
+  await send('Emulation.setCPUThrottlingRate', { rate: 4 })
+  await send('Network.emulateNetworkConditions', { offline: false, latency: 120, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 })
+  await send('Network.setCacheDisabled', { cacheDisabled: true })
+  await send('Page.reload')
+  await waitFor('!!document.querySelector(".stage") && window.visibleFrame()', 'throttled mobile ready')
+  await sleep(700)
+  const mobileInitial = await evaluate(`(() => {
+    const nav = performance.getEntriesByType('navigation')[0];
+    const res = performance.getEntriesByType('resource');
+    return { totalEncoded: (nav?.encodedBodySize ?? 0) + res.reduce((s, r) => s + (r.encodedBodySize || 0), 0), resources: res.length, liveBitmaps: window.liveBitmaps };
+  })()`)
+  console.log('Throttled mobile initial load:', mobileInitial)
+  await scroll(0.14); await sleep(900)
+  assert.ok(await evaluate('window.visibleFrame()'), 'throttled mobile visible after scroll')
+  await send('Emulation.setCPUThrottlingRate', { rate: 1 })
+  await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false })
+  await send('Emulation.clearDeviceMetricsOverride')
+
   assert.ok(requests.some(url => url.includes('/02-final-horizon/60/')), 'final horizon 60f sequence fetched')
   assert.deepEqual(failedResponses, [], 'no unexpected HTTP >= 400 responses')
   assert.deepEqual(errors, [])
-  console.log('6-chapter nav, narrative, settings, quality modes, Chapter VI MAH + showcase, production verification: passed.')
+  console.log('Desktop, mobile, tablet, throttled mobile, and production verification: passed.')
 } catch (error) {
   if (socket?.readyState === WebSocket.OPEN) console.error(await evaluate('({url:location.href,text:document.body.innerText.slice(0,2200),canvas:document.querySelector("canvas")?.style.opacity})'), errors, requests.slice(-10))
   throw error

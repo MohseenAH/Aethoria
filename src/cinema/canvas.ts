@@ -1,5 +1,11 @@
+import type { DeviceProfile } from './device'
 import { emptyDelivery, upperFrame } from './media'
 import type { Renderer, Sequence, Settings, Surface } from './media'
+
+export interface SceneFocalMap {
+  desktop: [number, number][]
+  portrait: [number, number][]
+}
 
 type Decoded = ImageBitmap | HTMLImageElement
 const release = (image: Decoded) => { if ('close' in image) image.close(); else image.removeAttribute('src') }
@@ -17,13 +23,41 @@ async function decode(blob: Blob): Promise<Decoded> {
   } finally { URL.revokeObjectURL(url) }
 }
 
-export function cover(ctx: CanvasRenderingContext2D, image: CanvasImageSource, w: number, h: number) {
+export function cover(
+  ctx: CanvasRenderingContext2D,
+  image: CanvasImageSource,
+  w: number,
+  h: number,
+  focalX = 0.5,
+  focalY = 0.5,
+) {
   const { width, height } = ctx.canvas
   const scale = Math.max(width / w, height / h)
-  ctx.drawImage(image, (width - w * scale) / 2, (height - h * scale) / 2, w * scale, h * scale)
+  const dw = w * scale
+  const dh = h * scale
+  ctx.drawImage(image, (width - dw) * focalX, (height - dh) * focalY, dw, dh)
 }
 
-export function canvasRenderer(canvas: HTMLCanvasElement, sequence: Sequence): Renderer {
+const DEFAULT_DEVICE_PROFILE: DeviceProfile = {
+  tier: 'desktop',
+  isMobile: false,
+  isPortrait: false,
+  isTouch: false,
+  cacheBudgetBytes: 56 * 1024 * 1024,
+  maxCachedFrames: 16,
+  maxConcurrent: 3,
+  prefetchAhead: 8,
+  prefetchBehind: 2,
+  canvasMaxPixels: 3_000_000,
+  dprCap: 1.5,
+}
+
+export function canvasRenderer(
+  canvas: HTMLCanvasElement,
+  sequence: Sequence,
+  profile: DeviceProfile = DEFAULT_DEVICE_PROFILE,
+  focals?: SceneFocalMap,
+): Renderer {
   const ctx = canvas.getContext('2d', { alpha: false })
   if (!ctx) throw new Error('Canvas 2D is unavailable.')
   const stats = emptyDelivery()
@@ -32,9 +66,10 @@ export function canvasRenderer(canvas: HTMLCanvasElement, sequence: Sequence): R
   const pending = new Map<number, AbortController>()
   const retryAfter = new Map<number, number>()
   const everLoaded = new Set<number>()
-  const capacity = Math.max(2, Math.min(16, Math.floor(56 * 1024 ** 2 / (width * height * 4))))
+  const capacity = Math.max(2, Math.min(profile.maxCachedFrames, Math.floor(profile.cacheBudgetBytes / (width * height * 4))))
   let wanted: number[] = []
   let alive = true, previous = -1, direction = 1, drawn = -1, lastMix = -1, lastPartner = -1
+  let lastFocalX = 0.5, lastFocalY = 0.5
 
   async function load(index: number) {
     const controller = new AbortController()
@@ -62,13 +97,14 @@ export function canvasRenderer(canvas: HTMLCanvasElement, sequence: Sequence): R
 
   function prioritize(target: number, partner: number) {
     const next = [target, partner]
-    for (let i = 1; i <= 8; i++) {
-      next.push(target + direction * i)
-      if (i <= 2) next.push(target - direction * i)
+    const span = Math.max(profile.prefetchAhead, profile.prefetchBehind)
+    for (let i = 1; i <= span; i++) {
+      if (i <= profile.prefetchAhead) next.push(target + direction * i)
+      if (i <= profile.prefetchBehind) next.push(target - direction * i)
     }
     wanted = [...new Set(next)].filter(i => i >= 0 && i < frames.length).slice(0, capacity - 1)
     for (const [i, controller] of pending) if (!wanted.includes(i)) controller.abort()
-    if (!cache.has(target) && !pending.has(target) && pending.size >= 3 &&
+    if (!cache.has(target) && !pending.has(target) && pending.size >= profile.maxConcurrent &&
       ![...pending.values()].some(controller => controller.signal.aborted)) {
       const prefetch = [...wanted].reverse().find(i => pending.has(i))
       if (prefetch !== undefined) pending.get(prefetch)!.abort()
@@ -95,7 +131,7 @@ export function canvasRenderer(canvas: HTMLCanvasElement, sequence: Sequence): R
         prioritize(index, partner)
       }
       for (const key of wanted) {
-        if (pending.size >= 3) break
+        if (pending.size >= profile.maxConcurrent) break
         if (!cache.has(key) && !pending.has(key) && now >= (retryAfter.get(key) ?? 0)) void load(key)
       }
       stats.scene = frames[index].scene
@@ -108,23 +144,29 @@ export function canvasRenderer(canvas: HTMLCanvasElement, sequence: Sequence): R
       const current = cache.get(index)
       stats.status = current ? 'Ready' : retryAfter.has(index) ? 'Retrying frame' : 'Loading frame'
       if (!current) return // Keep the previous canvas backing store, even during resize.
-      const pixelRatio = Math.min(surface.pixelRatio, settings.dpr, Math.sqrt(3_000_000 / (surface.width * surface.height)))
+      const dprLimit = profile.isMobile ? Math.min(settings.dpr, profile.dprCap) : settings.dpr
+      const pixelRatio = Math.min(surface.pixelRatio, dprLimit, Math.sqrt(profile.canvasMaxPixels / (surface.width * surface.height)))
       const w = Math.max(1, Math.round(surface.width * pixelRatio)), h = Math.max(1, Math.round(surface.height * pixelRatio))
+      const sceneIdx = frames[index].scene ?? 0
+      const [focalX, focalY] = (h > w ? focals?.portrait[sceneIdx] : focals?.desktop[sceneIdx]) ?? [0.5, 0.5]
       const actualMix = mix >= 0 && cache.has(partner) ? mix : -1
       if (w === canvas.width && h === canvas.height && drawn === index && actualMix === lastMix &&
+        focalX === lastFocalX && focalY === lastFocalY &&
         (actualMix < 0 || lastPartner === partner)) return
       if (canvas.width !== w) canvas.width = w
       if (canvas.height !== h) canvas.height = h
-      cover(ctx, actualMix >= 0 ? cache.get(lo)! : current, width, height)
+      cover(ctx, actualMix >= 0 ? cache.get(lo)! : current, width, height, focalX, focalY)
       if (actualMix >= 0) {
         ctx.globalAlpha = actualMix
-        cover(ctx, cache.get(hi)!, width, height)
+        cover(ctx, cache.get(hi)!, width, height, focalX, focalY)
         ctx.globalAlpha = 1
       }
       if (drawn !== index) stats.presentations++
       drawn = index
       lastMix = actualMix
       lastPartner = partner
+      lastFocalX = focalX
+      lastFocalY = focalY
       stats.shownScene = frames[index].scene
       stats.displayed = frames[index].sourceFrameIndex
       stats.shownTime = frames[index].localTime ?? frames[index].timestampSeconds

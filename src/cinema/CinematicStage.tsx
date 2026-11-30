@@ -3,9 +3,12 @@ import type { ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { canvasRenderer } from './canvas'
+import type { SceneFocalMap } from './canvas'
 import { CREATOR_CHAPTER, PRODUCTION_FRAME_COUNT } from './chapters'
 import type { ChapterConfig, NarrativeBeat, QualityMode } from './chapters'
 import { CREATOR_PROFILE } from './creator'
+import { detectDeviceProfile } from './device'
+import type { DeviceProfile } from './device'
 import {
   activeBoundaryVeil,
   buildJourneyWindows,
@@ -30,6 +33,7 @@ import type { MotionPreference } from './quality'
 import SettingsPopover from './SettingsPopover'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 const Lab = import.meta.env.DEV ? lazy(() => import('./Lab')) : null
 
 interface Props {
@@ -104,6 +108,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   const [previewMotion, setPreviewMotion] = useState(false)
   const [qualityMode, setQualityMode] = useState<QualityMode>(() => readQualityPreference())
   const [autoTier, setAutoTier] = useState<'performance' | 'cinematic'>('performance')
+  const [deviceProfile, setDeviceProfile] = useState<DeviceProfile>(() => detectDeviceProfile())
   const autoController = useMemo(() => new AutoQualityController(), [])
 
   const devRendererQuery = import.meta.env.DEV ? new URLSearchParams(location.search).get('renderer') : null
@@ -113,6 +118,10 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     () => chapters.flatMap(ch => ch.narrative ?? []),
     [chapters],
   )
+  const sceneFocals = useMemo<SceneFocalMap>(() => ({
+    desktop: media.map(m => m.config.focalPoint?.desktop ?? [0.5, 0.5]),
+    portrait: media.map(m => m.config.focalPoint?.portrait ?? [0.5, 0.5]),
+  }), [media])
 
   const [settings, setSettings] = useState<Settings>(() => {
     const requested = devRendererQuery && devRendererQuery !== 'video' ? Number(devRendererQuery) : null
@@ -128,12 +137,13 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
         ?? m.sequences.find(s => s.frameCount === PRODUCTION_FRAME_COUNT)
         ?? m.sequences.at(-1)!).frameCount
     })
+    const initialDistance = deviceProfile.isMobile ? Math.round(defaultDistance * 0.52) : defaultDistance
     return {
       sceneModes,
       mode: devRendererQuery === 'video' ? 'video' : sceneModes[0],
       smoothing: 0.22,
-      distance: defaultDistance,
-      dpr: 1.5,
+      distance: initialDistance,
+      dpr: deviceProfile.dprCap,
       blend: true,
       atmosphere: true,
     }
@@ -149,11 +159,14 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   const live = useRef(settings)
   const liveQualityMode = useRef(qualityMode)
   const liveDevOverride = useRef(Boolean(devRendererQuery))
+  const liveDevice = useRef(deviceProfile)
+  const touchInput = useRef(deviceProfile.isTouch)
 
   useLayoutEffect(() => {
     const distanceChanged = live.current.distance !== settings.distance
     live.current = settings
     liveQualityMode.current = qualityMode
+    liveDevice.current = deviceProfile
     const st = trigger.current
     if (distanceChanged && st) {
       const position = st.progress
@@ -161,7 +174,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       st.scroll(st.start + position * (st.end - st.start))
       st.update()
     }
-  }, [settings, qualityMode])
+  }, [settings, qualityMode, deviceProfile])
 
   // Sync sceneModes whenever qualityMode or autoTier changes (unless dev ?renderer= override is active).
   useEffect(() => {
@@ -215,14 +228,14 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     }
     const engine = settings.mode === 'video'
       ? journeyRenderer(player, screen, media, windows)
-      : canvasRenderer(screen, seq)
+      : canvasRenderer(screen, seq, deviceProfile, sceneFocals)
     renderer.current = engine
     return () => {
       renderer.current = null
       engine.dispose()
       meter?.dispose()
     }
-  }, [media, windows, settings.mode, settings.sceneModes, meter, reduced])
+  }, [media, windows, settings.mode, settings.sceneModes, deviceProfile, sceneFocals, meter, reduced])
 
   useLayoutEffect(() => {
     const element = stage.current!
@@ -232,11 +245,27 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     let motesCleared = true
     const surface = { width: element.clientWidth, height: element.clientHeight, pixelRatio: devicePixelRatio }
     const resize = new ResizeObserver(([entry]) => {
-      surface.width = Math.max(1, entry.contentRect.width)
-      surface.height = Math.max(1, entry.contentRect.height)
+      const nextW = Math.max(1, entry.contentRect.width)
+      const nextH = Math.max(1, entry.contentRect.height)
+      const widthChanged = Math.abs(nextW - surface.width) > 1
+      const bigHeightChange = Math.abs(nextH - surface.height) >= 120
+      surface.width = nextW
+      surface.height = nextH
       surface.pixelRatio = devicePixelRatio
+      // Ignore small height-only mobile toolbar shifts; re-evaluate device profile on orientation/width changes.
+      if (widthChanged || bigHeightChange) {
+        const nextProfile = detectDeviceProfile(nextW, nextH)
+        if (nextProfile.tier !== liveDevice.current.tier || nextProfile.isMobile !== liveDevice.current.isMobile) {
+          setDeviceProfile(nextProfile)
+        }
+      }
     })
     resize.observe(element)
+
+    const onTouch = () => { touchInput.current = true }
+    const onWheel = () => { touchInput.current = false }
+    window.addEventListener('touchstart', onTouch, { passive: true })
+    window.addEventListener('wheel', onWheel, { passive: true })
 
     let timeline!: gsap.core.Timeline
     const context = gsap.context(() => {
@@ -336,22 +365,30 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     const staticStats = emptyDelivery()
     staticStats.status = 'Reduced motion · poster'
 
+    const onVisibility = () => { if (!document.hidden) previous = performance.now() }
+    document.addEventListener('visibilitychange', onVisibility)
+
     function tick() {
+      if (document.hidden) return
       const now = performance.now()
       const dt = Math.min(0.25, (now - previous) / 1000)
       previous = now
       const config = live.current, target = st.progress
       const delta = target - playhead
-      if (reduced || config.smoothing === 0 || Math.abs(delta) < 0.00005) playhead = target
-      else playhead += delta * -Math.expm1(-3 * dt / config.smoothing)
+      const activeSmoothing = touchInput.current ? Math.min(config.smoothing, 0.08) : config.smoothing
+      if (reduced || activeSmoothing === 0 || Math.abs(delta) < 0.00005) playhead = target
+      else playhead += delta * -Math.expm1(-3 * dt / activeSmoothing)
 
       timeline.progress(playhead)
       const pos = scrollToScenePosition(playhead, windows)
-      renderer.current?.tick(pos.journeyTime, now, surface, config)
+      const effectiveConfig = autoController.isUnderStrain && config.blend
+        ? { ...config, blend: false }
+        : config
+      renderer.current?.tick(pos.journeyTime, now, surface, effectiveConfig)
 
       // Adaptive quality evaluation in Auto mode (when no dev ?renderer= override is active).
       if (!reduced && !liveDevOverride.current && liveQualityMode.current === 'auto' && renderer.current) {
-        const nextTier = autoController.evaluate(now, dt, renderer.current.stats, delta)
+        const nextTier = autoController.evaluate(now, dt, renderer.current.stats, delta, liveDevice.current)
         if (nextTier !== (config.mode === 150 ? 'cinematic' : 'performance')) {
           setAutoTier(nextTier)
         }
@@ -382,11 +419,11 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       }
       fog.current!.style.opacity = reduced ? '0' : String(veil.opacity)
 
-      // Lightweight procedural ambient motes: desert dust (Ch IV) & gold dust (Ch VI). Disabled in reduced motion & Performance desert.
+      // Lightweight procedural ambient motes: desert dust (Ch IV) & gold dust (Ch VI). Disabled in reduced motion, strained state, & Performance desert.
       const inCreator = pos.epilogueProgress > 0.12
-      const inDesert = !inCreator && liveQualityMode.current !== 'performance' && (pos.window.sceneIndex === 5 || pos.window.sceneIndex === 6)
-      const moteAlpha = reduced ? 0 : inCreator
-        ? Math.min(1, (pos.epilogueProgress - 0.12) / 0.16)
+      const inDesert = !inCreator && liveQualityMode.current !== 'performance' && !liveDevice.current.isMobile && (pos.window.sceneIndex === 5 || pos.window.sceneIndex === 6)
+      const moteAlpha = reduced || autoController.isUnderStrain ? 0 : inCreator
+        ? Math.min(1, (pos.epilogueProgress - 0.12) / 0.16) * (liveQualityMode.current === 'performance' ? 0.55 : 1)
         : (inDesert && config.atmosphere ? 0.45 : 0)
 
       if (moteCtx) {
@@ -427,6 +464,9 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     gsap.ticker.add(tick)
     return () => {
       gsap.ticker.remove(tick)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('touchstart', onTouch)
+      window.removeEventListener('wheel', onWheel)
       resize.disconnect()
       context.revert()
       trigger.current = null
