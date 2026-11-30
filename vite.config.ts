@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { PRODUCTION_FRAME_COUNT, SCENES } from './src/cinema/chapters.ts'
+import { PRODUCTION_FRAME_COUNT, CINEMATIC_FRAME_COUNT, SCENES } from './src/cinema/chapters.ts'
 
 function pruneEmptyDirs(dir: string): boolean {
   if (!existsSync(dir)) return true
@@ -42,13 +42,14 @@ function prepareLeanDist() {
         pruneEmptyDirs(path.join(assetsDir, entry.name))
       }
 
-      // Filter production asset-manifest.json to the 60-frame production sequences and referenced posters.
+      // Filter production asset-manifest.json to 60-frame (Performance) and 150-frame (Cinematic) sequences and referenced posters.
       const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'))
       const activeUrls = new Set(SCENES.map(s => s.videoUrl))
       const posterSources = new Set(SCENES.map(s => s.posterPath).filter(Boolean))
+      const allowedFrameCounts = new Set([PRODUCTION_FRAME_COUNT, CINEMATIC_FRAME_COUNT])
       const sequences = manifest.sequences.filter(
         (s: { sourceUrl: string; frameCount: number }) =>
-          activeUrls.has(s.sourceUrl) && s.frameCount === PRODUCTION_FRAME_COUNT,
+          activeUrls.has(s.sourceUrl) && allowedFrameCounts.has(s.frameCount),
       )
       const images = manifest.images.filter(
         (i: { sourcePath: string; originalPath: string }) =>

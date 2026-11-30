@@ -4,7 +4,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { canvasRenderer } from './canvas'
 import { CREATOR_CHAPTER, PRODUCTION_FRAME_COUNT } from './chapters'
-import type { ChapterConfig } from './chapters'
+import type { ChapterConfig, NarrativeBeat, QualityMode } from './chapters'
+import { CREATOR_PROFILE } from './creator'
 import {
   activeBoundaryVeil,
   buildJourneyWindows,
@@ -17,6 +18,16 @@ import {
 import { emptyDelivery } from './media'
 import type { ChapterMedia, Renderer, Settings } from './media'
 import { Meter } from './metrics'
+import {
+  AutoQualityController,
+  frameCountForQuality,
+  readMotionPreference,
+  readQualityPreference,
+  writeMotionPreference,
+  writeQualityPreference,
+} from './quality'
+import type { MotionPreference } from './quality'
+import SettingsPopover from './SettingsPopover'
 
 gsap.registerPlugin(ScrollTrigger)
 const Lab = import.meta.env.DEV ? lazy(() => import('./Lab')) : null
@@ -28,7 +39,7 @@ interface Props {
   opening: ReactNode
 }
 
-interface GoldMote {
+interface AmbientMote {
   x: number
   y: number
   radius: number
@@ -38,7 +49,7 @@ interface GoldMote {
   alpha: number
 }
 
-function createMotes(count: number): GoldMote[] {
+function createMotes(count: number): AmbientMote[] {
   let state = 0x51a9c3d7
   const next = () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
@@ -68,12 +79,14 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   const video = useRef<HTMLVideoElement>(null)
   const intro = useRef<HTMLDivElement>(null)
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([])
+  const narrativeRefs = useRef<(HTMLParagraphElement | null)[]>([])
   const navButtons = useRef<(HTMLButtonElement | null)[]>([])
   const creatorBackdrop = useRef<HTMLDivElement>(null)
   const creatorSection = useRef<HTMLDivElement>(null)
-  const creatorParticles = useRef<HTMLCanvasElement>(null)
+  const ambientCanvas = useRef<HTMLCanvasElement>(null)
   const creatorLines = useRef<(HTMLParagraphElement | null)[]>([])
   const creatorSignature = useRef<HTMLDivElement>(null)
+  const creatorShowcase = useRef<HTMLDivElement>(null)
   const fog = useRef<HTMLDivElement>(null)
   const indicator = useRef<HTMLSpanElement>(null)
   const cue = useRef<HTMLButtonElement>(null)
@@ -81,30 +94,44 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   const progressBar = useRef<HTMLSpanElement>(null)
   const trigger = useRef<ScrollTrigger | null>(null)
   const renderer = useRef<Renderer | null>(null)
+
   const [meter] = useState(() => import.meta.env.DEV ? new Meter() : null)
   const [panel, setPanel] = useState(() => import.meta.env.DEV && new URLSearchParams(location.search).has('lab'))
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [isFullscreen, setIsFullscreen] = useState(false)
   const [prefersReduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [motionPref, setMotionPref] = useState<MotionPreference>(() => readMotionPreference())
   const [previewMotion, setPreviewMotion] = useState(false)
-  const reduced = prefersReduced && !(import.meta.env.DEV && previewMotion)
+  const [qualityMode, setQualityMode] = useState<QualityMode>(() => readQualityPreference())
+  const [autoTier, setAutoTier] = useState<'performance' | 'cinematic'>('performance')
+  const autoController = useMemo(() => new AutoQualityController(), [])
+
+  const devRendererQuery = import.meta.env.DEV ? new URLSearchParams(location.search).get('renderer') : null
+  const reduced = (motionPref === 'system' ? prefersReduced : motionPref === 'reduced') && !(import.meta.env.DEV && previewMotion)
   const windows = useMemo(() => buildJourneyWindows(media), [media])
+  const narrativeBeats = useMemo<NarrativeBeat[]>(
+    () => chapters.flatMap(ch => ch.narrative ?? []),
+    [chapters],
+  )
 
   const [settings, setSettings] = useState<Settings>(() => {
-    const query = import.meta.env.DEV ? new URLSearchParams(location.search).get('renderer') : null
-    const requested = query && query !== 'video' ? Number(query) : null
+    const requested = devRendererQuery && devRendererQuery !== 'video' ? Number(devRendererQuery) : null
+    const initialTier = qualityMode === 'cinematic' ? 'cinematic' : 'performance'
+    const initialCount = frameCountForQuality(initialTier)
     const sceneModes = media.map((m, i) => {
       if (i === 0 && requested) {
         return (m.sequences.find(s => s.frameCount === requested)
-          ?? m.sequences.find(s => s.frameCount === m.config.defaultFrameCount)
+          ?? m.sequences.find(s => s.frameCount === initialCount)
           ?? m.sequences[0]).frameCount
       }
-      return (m.sequences.find(s => s.frameCount === m.config.defaultFrameCount)
+      return (m.sequences.find(s => s.frameCount === initialCount)
         ?? m.sequences.find(s => s.frameCount === PRODUCTION_FRAME_COUNT)
         ?? m.sequences.at(-1)!).frameCount
     })
     return {
       sceneModes,
-      mode: query === 'video' ? 'video' : sceneModes[0],
-      smoothing: 0.28,
+      mode: devRendererQuery === 'video' ? 'video' : sceneModes[0],
+      smoothing: 0.22,
       distance: defaultDistance,
       dpr: 1.5,
       blend: true,
@@ -112,14 +139,21 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     }
   })
 
+  const effectiveTier: 'performance' | 'cinematic' =
+    qualityMode === 'auto' ? autoTier : qualityMode
+
   const [poster] = useState(() => (
     media[0].sequences.find(s => s.frameCount === settings.mode) ?? media[0].sequences[0]
   ).frames[0].url)
 
   const live = useRef(settings)
+  const liveQualityMode = useRef(qualityMode)
+  const liveDevOverride = useRef(Boolean(devRendererQuery))
+
   useLayoutEffect(() => {
     const distanceChanged = live.current.distance !== settings.distance
     live.current = settings
+    liveQualityMode.current = qualityMode
     const st = trigger.current
     if (distanceChanged && st) {
       const position = st.progress
@@ -127,7 +161,23 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       st.scroll(st.start + position * (st.end - st.start))
       st.update()
     }
-  }, [settings])
+  }, [settings, qualityMode])
+
+  // Sync sceneModes whenever qualityMode or autoTier changes (unless dev ?renderer= override is active).
+  useEffect(() => {
+    if (liveDevOverride.current) return
+    const targetCount = frameCountForQuality(effectiveTier)
+    setSettings(prev => {
+      if (prev.mode === 'video') return prev
+      const nextModes = media.map(m =>
+        (m.sequences.find(s => s.frameCount === targetCount)
+          ?? m.sequences.find(s => s.frameCount === PRODUCTION_FRAME_COUNT)
+          ?? m.sequences.at(-1)!).frameCount,
+      )
+      const changed = nextModes.some((count, i) => count !== prev.sceneModes[i])
+      return changed ? { ...prev, mode: targetCount, sceneModes: nextModes } : prev
+    })
+  }, [effectiveTier, media])
 
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)')
@@ -137,11 +187,19 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   }, [])
 
   useEffect(() => {
-    if (!import.meta.env.DEV) return
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', onFs)
+    return () => document.removeEventListener('fullscreenchange', onFs)
+  }, [])
+
+  useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof HTMLElement && e.target.isContentEditable)) return
-      if (e.key.toLowerCase() === 'p') setPanel(p => !p)
-      if (e.key === 'Escape') setPanel(false)
+      if (import.meta.env.DEV && e.key.toLowerCase() === 'p') setPanel(p => !p)
+      if (e.key === 'Escape') {
+        if (import.meta.env.DEV) setPanel(false)
+        setSettingsOpen(false)
+      }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -168,10 +226,10 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
 
   useLayoutEffect(() => {
     const element = stage.current!
-    const particleCanvas = creatorParticles.current!
-    const particleCtx = particleCanvas.getContext('2d')
+    const moteCanvas = ambientCanvas.current!
+    const moteCtx = moteCanvas.getContext('2d')
     const motes = createMotes(28)
-    let particlesCleared = true
+    let motesCleared = true
     const surface = { width: element.clientWidth, height: element.clientHeight, pixelRatio: devicePixelRatio }
     const resize = new ResizeObserver(([entry]) => {
       surface.width = Math.max(1, entry.contentRect.width)
@@ -206,18 +264,30 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
           .to(el, { autoAlpha: 0, y: reduced ? 0 : -12, duration: Math.max(0.002, exitEnd - exitStart) }, exitStart)
       })
 
-      // Chapter VI — Controlled exposure reduction into obsidian space and progressive MAH reveal.
+      narrativeBeats.forEach((beat, idx) => {
+        const el = narrativeRefs.current[idx]
+        if (!el) return
+        const s0 = sceneProgressToScroll(beat.sceneIndex, beat.enterAt, windows)
+        const s1 = sceneProgressToScroll(beat.sceneIndex, beat.holdAt, windows)
+        const s2 = sceneProgressToScroll(beat.sceneIndex, beat.exitStart, windows)
+        const s3 = sceneProgressToScroll(beat.sceneIndex, beat.exitEnd, windows)
+        timeline
+          .fromTo(el, { autoAlpha: 0, y: reduced ? 0 : 12 }, { autoAlpha: 1, y: 0, duration: Math.max(0.002, s1 - s0) }, s0)
+          .to(el, { autoAlpha: 0, y: reduced ? 0 : -8, duration: Math.max(0.002, s3 - s2) }, s2)
+      })
+
+      // Chapter VI — Controlled exposure fade into obsidian space, progressive lines, MAH reveal, and creator showcase.
       const e0 = epilogueProgressToScroll(0, windows)
-      const eVeilEnd = epilogueProgressToScroll(0.22, windows)
-      const eShow = epilogueProgressToScroll(0.16, windows)
+      const eVeilEnd = epilogueProgressToScroll(0.16, windows)
+      const eShow = epilogueProgressToScroll(0.12, windows)
       timeline
         .fromTo(creatorBackdrop.current, { opacity: 0 }, { opacity: 1, duration: Math.max(0.002, eVeilEnd - e0) }, e0)
         .fromTo(creatorSection.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: Math.max(0.002, eVeilEnd - eShow) }, eShow)
 
       const lineSlots = [
-        [0.22, 0.27, 0.33, 0.38],
-        [0.38, 0.43, 0.49, 0.54],
-        [0.54, 0.59, 0.65, 0.70],
+        [0.16, 0.21, 0.25, 0.29],
+        [0.29, 0.34, 0.38, 0.42],
+        [0.42, 0.47, 0.51, 0.55],
       ]
       lineSlots.forEach(([inAt, holdAt, outAt, endAt], i) => {
         const lineEl = creatorLines.current[i]
@@ -231,14 +301,24 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
           .to(lineEl, { autoAlpha: 0, y: reduced ? 0 : -10, duration: Math.max(0.002, s3 - s2) }, s2)
       })
 
-      const sigStart = epilogueProgressToScroll(0.72, windows)
-      const sigEnd = epilogueProgressToScroll(0.84, windows)
+      const sigIn = epilogueProgressToScroll(0.56, windows)
+      const sigHold = epilogueProgressToScroll(0.62, windows)
+      const sigOut = epilogueProgressToScroll(0.69, windows)
+      const sigEnd = epilogueProgressToScroll(0.74, windows)
       if (creatorSignature.current) {
+        timeline
+          .fromTo(creatorSignature.current, { autoAlpha: 0, y: reduced ? 0 : 16 }, { autoAlpha: 1, y: 0, duration: Math.max(0.002, sigHold - sigIn) }, sigIn)
+          .to(creatorSignature.current, { autoAlpha: 0, y: reduced ? 0 : -14, duration: Math.max(0.002, sigEnd - sigOut) }, sigOut)
+      }
+
+      const showIn = epilogueProgressToScroll(0.75, windows)
+      const showHold = epilogueProgressToScroll(0.83, windows)
+      if (creatorShowcase.current) {
         timeline.fromTo(
-          creatorSignature.current,
+          creatorShowcase.current,
           { autoAlpha: 0, y: reduced ? 0 : 16 },
-          { autoAlpha: 1, y: 0, duration: Math.max(0.002, sigEnd - sigStart) },
-          sigStart,
+          { autoAlpha: 1, y: 0, duration: Math.max(0.002, showHold - showIn) },
+          showIn,
         )
       }
 
@@ -269,6 +349,14 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       const pos = scrollToScenePosition(playhead, windows)
       renderer.current?.tick(pos.journeyTime, now, surface, config)
 
+      // Adaptive quality evaluation in Auto mode (when no dev ?renderer= override is active).
+      if (!reduced && !liveDevOverride.current && liveQualityMode.current === 'auto' && renderer.current) {
+        const nextTier = autoController.evaluate(now, dt, renderer.current.stats, delta)
+        if (nextTier !== (config.mode === 150 ? 'cinematic' : 'performance')) {
+          setAutoTier(nextTier)
+        }
+      }
+
       element.dataset.scene = String(pos.window.sceneIndex)
       const chapterIndex = pos.chapterIndex
       if (chapterIndex !== lastChapter) {
@@ -294,31 +382,35 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       }
       fog.current!.style.opacity = reduced ? '0' : String(veil.opacity)
 
-      // Only animate subtle gold dust motes while Chapter VI is active and motion is enabled.
-      const particleAlpha = !reduced && pos.epilogueProgress > 0.14
-        ? Math.min(1, (pos.epilogueProgress - 0.14) / 0.18)
-        : 0
-      if (particleCtx) {
-        if (particleAlpha > 0) {
+      // Lightweight procedural ambient motes: desert dust (Ch IV) & gold dust (Ch VI). Disabled in reduced motion & Performance desert.
+      const inCreator = pos.epilogueProgress > 0.12
+      const inDesert = !inCreator && liveQualityMode.current !== 'performance' && (pos.window.sceneIndex === 5 || pos.window.sceneIndex === 6)
+      const moteAlpha = reduced ? 0 : inCreator
+        ? Math.min(1, (pos.epilogueProgress - 0.12) / 0.16)
+        : (inDesert && config.atmosphere ? 0.45 : 0)
+
+      if (moteCtx) {
+        if (moteAlpha > 0) {
           const dpr = Math.min(surface.pixelRatio, 1.5)
           const pw = Math.max(1, Math.round(surface.width * dpr))
           const ph = Math.max(1, Math.round(surface.height * dpr))
-          if (particleCanvas.width !== pw) particleCanvas.width = pw
-          if (particleCanvas.height !== ph) particleCanvas.height = ph
-          particleCtx.clearRect(0, 0, pw, ph)
+          if (moteCanvas.width !== pw) moteCanvas.width = pw
+          if (moteCanvas.height !== ph) moteCanvas.height = ph
+          moteCtx.clearRect(0, 0, pw, ph)
+          const tint = inCreator ? '232, 203, 134' : '236, 206, 152'
           for (const mote of motes) {
             mote.y = (mote.y - mote.speed * dt + 1) % 1
-            const mx = ((mote.x + Math.sin(now * 0.0004 + mote.phase) * mote.drift) * pw)
+            const mx = (mote.x + Math.sin(now * 0.0004 + mote.phase) * mote.drift) * pw
             const my = mote.y * ph
-            particleCtx.fillStyle = `rgba(232, 203, 134, ${(mote.alpha * particleAlpha).toFixed(3)})`
-            particleCtx.beginPath()
-            particleCtx.arc(mx, my, mote.radius * dpr, 0, Math.PI * 2)
-            particleCtx.fill()
+            moteCtx.fillStyle = `rgba(${tint}, ${(mote.alpha * moteAlpha).toFixed(3)})`
+            moteCtx.beginPath()
+            moteCtx.arc(mx, my, mote.radius * dpr, 0, Math.PI * 2)
+            moteCtx.fill()
           }
-          particlesCleared = false
-        } else if (!particlesCleared) {
-          particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height)
-          particlesCleared = true
+          motesCleared = false
+        } else if (!motesCleared) {
+          moteCtx.clearRect(0, 0, moteCanvas.width, moteCanvas.height)
+          motesCleared = true
         }
       }
 
@@ -331,7 +423,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       meter?.tick(now, renderer.current?.stats ?? staticStats, playhead)
     }
 
-    // GSAP's single requestAnimationFrame ticker drives the scrub, typography, particles and both renderers.
+    // GSAP's single requestAnimationFrame ticker drives the scrub, typography, ambient motes and both renderers.
     gsap.ticker.add(tick)
     return () => {
       gsap.ticker.remove(tick)
@@ -339,7 +431,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       context.revert()
       trigger.current = null
     }
-  }, [media, chapters, windows, reduced, meter])
+  }, [media, chapters, narrativeBeats, windows, reduced, meter, autoController])
 
   function navigate(progress: number) {
     const st = trigger.current
@@ -351,6 +443,32 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     else if (ch.navEpilogueProgress != null) navigate(epilogueProgressToScroll(ch.navEpilogueProgress, windows))
   }
 
+  function handleQualityChange(mode: QualityMode) {
+    liveDevOverride.current = false
+    setQualityMode(mode)
+    writeQualityPreference(mode)
+    if (mode === 'auto') {
+      autoController.reset('performance')
+      setAutoTier('performance')
+    }
+  }
+
+  function handleMotionChange(pref: MotionPreference) {
+    setMotionPref(pref)
+    writeMotionPreference(pref)
+  }
+
+  function handleResetDefaults() {
+    handleQualityChange('auto')
+    handleMotionChange('system')
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenEnabled) return
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else void stage.current?.requestFullscreen()
+  }
+
   return <>
     <section className="stage" ref={stage} aria-label="Aethoria — Chapters I through VI">
       <img className="layer poster" src={poster} alt="" fetchPriority="high"/>
@@ -360,26 +478,76 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       <div className={'layer atmosphere' + (settings.atmosphere ? '' : ' off')} aria-hidden="true"/>
       <div className="layer boundary-fog" ref={fog} aria-hidden="true"/>
       <div className="layer creator-veil" ref={creatorBackdrop} aria-hidden="true"/>
-      <canvas className="layer creator-particles" ref={creatorParticles} aria-hidden="true"/>
+      <canvas className="layer creator-particles" ref={ambientCanvas} aria-hidden="true"/>
+
       <header className="mast">
         <button className="signature" onClick={() => navigate(0)} aria-label="Aethoria, return to opening">
           <span className="sigil" aria-hidden="true"><i/></span>AETHORIA
         </button>
-        <nav className="chapter-nav" aria-label="Chapters">
-          <span ref={indicator}>Chapter {chapters[0].numeral}</span>
-          {chapters.map((ch, idx) => (
+        <div className="mast-controls">
+          <nav className="chapter-nav" aria-label="Chapters">
+            <span className="chapter-indicator" ref={indicator}>Chapter {chapters[0].numeral}</span>
+            <div className="chapter-rail">
+              {chapters.map((ch, idx) => (
+                <button
+                  key={ch.id}
+                  ref={el => { navButtons.current[idx] = el }}
+                  onClick={() => navigateChapter(ch)}
+                  aria-label={`Chapter ${ch.numeral} — ${ch.title}`}
+                >
+                  {ch.numeral}
+                </button>
+              ))}
+            </div>
+          </nav>
+          <div className="mast-actions">
+            {document.fullscreenEnabled && (
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={toggleFullscreen}
+                aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+              >
+                <svg viewBox="0 0 18 18" aria-hidden="true">
+                  {isFullscreen
+                    ? <path d="M6 2v4H2M12 2v4h4M6 16v-4H2M12 16v-4h4"/>
+                    : <path d="M2 6V2h4M16 6V2h-4M2 12v4h4M16 12v4h-4"/>}
+                </svg>
+              </button>
+            )}
             <button
-              key={ch.id}
-              ref={el => { navButtons.current[idx] = el }}
-              onClick={() => navigateChapter(ch)}
-              aria-label={`Chapter ${ch.numeral} — ${ch.title}`}
+              type="button"
+              className="icon-btn"
+              aria-expanded={settingsOpen}
+              aria-controls="visitor-settings"
+              aria-label="Experience settings"
+              title="Settings"
+              onClick={() => setSettingsOpen(o => !o)}
             >
-              {ch.numeral}
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <circle cx="9" cy="9" r="2.6"/>
+                <path d="M9 1.8v1.7M9 14.5v1.7M3.9 3.9l1.2 1.2M12.9 12.9l1.2 1.2M1.8 9h1.7M14.5 9h1.7M3.9 14.1l1.2-1.2M12.9 5.1l1.2-1.2"/>
+              </svg>
             </button>
-          ))}
-        </nav>
+          </div>
+        </div>
       </header>
+
+      {settingsOpen && (
+        <SettingsPopover
+          quality={qualityMode}
+          motion={motionPref}
+          prefersReduced={prefersReduced}
+          onQualityChange={handleQualityChange}
+          onMotionChange={handleMotionChange}
+          onReset={handleResetDefaults}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
+
       <div className="opening" ref={intro}>{opening}</div>
+
       {chapters.map((ch, idx) => ch.overlay && (
         <div className="chapter-title" key={ch.id} ref={el => { chapterRefs.current[idx] = el }}>
           <p className="kicker">Chapter {ch.numeral}</p>
@@ -388,25 +556,80 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
           {ch.supportingText && <p className="tagline">{ch.supportingText}</p>}
         </div>
       ))}
+
+      {narrativeBeats.map((beat, idx) => (
+        <p
+          key={`${beat.sceneIndex}-${beat.enterAt}`}
+          className={'narrative-beat ' + beat.variant}
+          ref={el => { narrativeRefs.current[idx] = el }}
+        >
+          {beat.text}
+        </p>
+      ))}
+
       <div className="creator-stage" ref={creatorSection}>
         {CREATOR_CHAPTER.lines.map((line, i) => (
           <p className="creator-line" key={line} ref={el => { creatorLines.current[i] = el }}>
             {line}
           </p>
         ))}
+
         <div className="creator-signature" ref={creatorSignature}>
           <div className="creator-crest" aria-hidden="true"><span className="creator-diamond"/></div>
-          <p className="kicker">{CREATOR_CHAPTER.kicker}</p>
-          <h2 className="creator-monogram">{CREATOR_CHAPTER.monogram}</h2>
-          <p className="creator-name">{CREATOR_CHAPTER.fullName}</p>
-          <p className="creator-role">{CREATOR_CHAPTER.role}</p>
+          <p className="kicker">{CREATOR_PROFILE.kicker}</p>
+          <h2 className="creator-monogram">{CREATOR_PROFILE.monogram}</h2>
+          <p className="creator-name">{CREATOR_PROFILE.fullName}</p>
+          <p className="creator-role">{CREATOR_PROFILE.role}</p>
           <div className="divider" aria-hidden="true"><i/></div>
-          <p className="creator-closing">{CREATOR_CHAPTER.closingLine}</p>
-          <button className="restart-link" onClick={() => navigate(0)} aria-label="Return to the opening of Aethoria">
-            {CREATOR_CHAPTER.restartLabel}
-          </button>
+          <p className="creator-closing">{CREATOR_PROFILE.closingLine}</p>
+        </div>
+
+        <div className="creator-showcase" ref={creatorShowcase}>
+          <div className="creator-eyebrow">
+            <span>{CREATOR_PROFILE.monogram}</span>
+            <i aria-hidden="true"/>
+            <span>{CREATOR_PROFILE.fullName}</span>
+          </div>
+          <h2 className="creator-statement">
+            <span>{CREATOR_PROFILE.primaryStatement[0]}</span>
+            <span>{CREATOR_PROFILE.primaryStatement[1]}</span>
+          </h2>
+          <p className="creator-support">{CREATOR_PROFILE.supportingStatement}</p>
+
+          <ul className="capabilities-list" aria-label="Creative capabilities">
+            {CREATOR_PROFILE.capabilities.map(cap => (
+              <li key={cap.title}>
+                <span className="cap-marker" aria-hidden="true"/>
+                <div>
+                  <h3>{cap.title}</h3>
+                  <p>{cap.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="conversion-block">
+            <h3 className="conversion-heading">{CREATOR_PROFILE.conversion.heading}</h3>
+            <p className="conversion-support">{CREATOR_PROFILE.conversion.supporting}</p>
+            <div className="conversion-actions">
+              {CREATOR_PROFILE.conversion.contactHref ? (
+                <a className="cta-primary" href={CREATOR_PROFILE.conversion.contactHref}>
+                  {CREATOR_PROFILE.conversion.ctaLabel}
+                </a>
+              ) : (
+                <div className="cta-pending" aria-label={CREATOR_PROFILE.conversion.ctaLabel}>
+                  <span className="cta-label">{CREATOR_PROFILE.conversion.ctaLabel}</span>
+                  <span className="cta-note">{CREATOR_PROFILE.conversion.pendingNote}</span>
+                </div>
+              )}
+              <button className="restart-link" onClick={() => navigate(0)} aria-label="Return to the opening of Aethoria">
+                {CREATOR_PROFILE.restartLabel}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+
       <footer className="stage-footer">
         <button className="discover" ref={cue} onClick={() => navigateChapter(chapters[0])}>
           Scroll to discover<span className="needle" aria-hidden="true"/>
@@ -419,4 +642,3 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       change={patch => setSettings(s => ({ ...s, ...patch }))} close={() => setPanel(false)}/></Suspense>}
   </>
 }
-
