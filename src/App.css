@@ -1,5 +1,6 @@
 .stage, .loading { height: 100vh; height: 100svh; }
-.stage { position: relative; overflow: hidden; isolation: isolate; background: #28322e; }
+.stage { position: relative; background: #28322e; }
+.stage-viewport { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; isolation: isolate; background: #28322e; }
 .layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .poster, .cinematic-video, .cinematic-canvas { object-fit: cover; }
 .cinematic-video, .cinematic-canvas { opacity: 0; }
@@ -32,7 +33,7 @@
 .icon-btn:hover, .icon-btn[aria-expanded="true"] { border-color: #ffe3a288; color: #ffe3a2; background: #131f22d6; }
 .icon-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
-.visitor-settings { position: fixed; z-index: 8; top: clamp(4.1rem, 9vh, 6rem); right: clamp(1.2rem, 4.4vw, 5rem); width: min(20rem, calc(100vw - 2.4rem)); padding: 1rem 1.1rem; background: #0d1417eb; border: 1px solid #dfc28b44; color: #f4ebd4; font: .84rem/1.4 var(--sans); box-shadow: 0 14px 36px #0008; }
+.visitor-settings { position: fixed; z-index: 8; top: clamp(4.1rem, 9vh, 6rem); right: clamp(1.2rem, 4.4vw, 5rem); width: min(20rem, calc(100vw - 2.4rem)); max-height: calc(100dvh - 5.5rem); overflow-y: auto; padding: 1rem 1.1rem; background: #0d1417eb; border: 1px solid #dfc28b44; color: #f4ebd4; font: .84rem/1.4 var(--sans); box-shadow: 0 14px 36px #0008; }
 .settings-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; padding-bottom: .5rem; border-bottom: 1px solid #dfc28b26; }
 .settings-header h2 { font: 400 1.05rem "Palatino Linotype", Palatino, serif; letter-spacing: .08em; color: #ffe8b8; }
 .settings-header button { font-size: 1.35rem; line-height: 1; color: var(--gold); padding: .15rem .35rem; }
@@ -120,11 +121,13 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
 .conversion-heading { margin: 0; font: 400 clamp(1.25rem, 2.2vw, 1.85rem) "Palatino Linotype", Palatino, serif; color: #ffe7b3; letter-spacing: .03em; }
 .conversion-support { font-size: clamp(.85rem, 1.1vw, .98rem); font-style: italic; color: #d6ccb4; }
 .conversion-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-top: .45rem; }
-.cta-primary { display: inline-flex; align-items: center; justify-content: center; padding: .68rem 1.5rem; border: 1px solid var(--gold); background: #dfc28b1f; font: 500 .72rem var(--sans); text-transform: uppercase; letter-spacing: .22em; color: #ffe8b8; text-decoration: none; transition: background-color .25s ease, border-color .25s ease; }
+.cta-primary { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.65rem; padding: .68rem 1.45rem; border: 1px solid var(--gold); background: #dfc28b1f; font: 500 .72rem var(--sans); text-transform: uppercase; letter-spacing: .2em; color: #ffe8b8; text-decoration: none; transition: background-color .25s ease, border-color .25s ease, transform .18s ease; }
+.cta-primary svg { width: .95rem; height: .95rem; flex-shrink: 0; }
+.cta-primary .cta-arrow { width: .8rem; height: .8rem; opacity: .85; transition: transform .22s ease, opacity .22s ease; }
 .cta-primary:hover { background: #dfc28b38; border-color: #ffe8b8; }
-.cta-pending { display: flex; flex-direction: column; align-items: center; gap: .18rem; padding: .55rem 1.25rem; border: 1px solid #dfc28b4d; background: #14191cb8; }
-.cta-label { font: 500 .7rem var(--sans); text-transform: uppercase; letter-spacing: .2em; color: #ffe3a2; }
-.cta-note { font: 400 .66rem var(--sans); color: #9c8f73; }
+.cta-primary:hover .cta-arrow { transform: translate(1px, -1px); opacity: 1; }
+.cta-primary:active { transform: scale(.985); background: #dfc28b44; }
+.cta-primary:focus-visible { outline: 2px solid #ffe8b8; outline-offset: 2px; }
 .restart-link { pointer-events: auto; padding: .66rem 1.35rem; border: 1px solid #dfc28b66; font: 500 .7rem var(--sans); text-transform: uppercase; letter-spacing: .22em; color: #e4d7bd; background: #0b0e11b8; transition: border-color .25s ease, color .25s ease, background-color .25s ease; }
 .restart-link:hover { border-color: #ffe3a2; color: #ffe3a2; background: #171c20eb; }
 

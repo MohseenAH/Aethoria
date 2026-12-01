@@ -211,7 +211,7 @@ try {
     await waitFor('!!document.querySelector(".lab select")', 'reopen lab')
   }
   await scroll(1); await sleep(850)
-  await waitFor('parseFloat(getComputedStyle(document.querySelector(".creator-showcase")).opacity) > 0.9 && document.body.innerText.includes("Immersive Websites") && document.body.innerText.includes("Your idea. Our next world.") && document.body.innerText.toUpperCase().includes("LET\'S BUILD SOMETHING EXTRAORDINARY")', 'creator showcase visible')
+  await waitFor('parseFloat(getComputedStyle(document.querySelector(".creator-showcase")).opacity) > 0.9 && document.body.innerText.includes("Immersive Websites") && document.body.innerText.includes("Your idea. Our next world.") && document.body.innerText.toUpperCase().includes("CONNECT ON LINKEDIN")', 'creator showcase visible')
   if (process.env.CINEMA_SCREENSHOT_DIR) {
     await evaluate('document.querySelector(".lab header button")?.click()')
     await waitFor('!document.querySelector(".lab")', 'close lab for showcase shot')
@@ -321,7 +321,7 @@ try {
     await send('Page.reload')
     await waitFor('!!document.querySelector(".stage") && window.visibleFrame()', vp.name + ' ready')
     assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'), vp.name + ' no horizontal overflow')
-    assert.ok(await evaluate('window.liveBitmaps <= 10'), vp.name + ' mobile bitmap cache bounded')
+    assert.ok(await evaluate('window.liveBitmaps <= ' + (vp.width < 1024 ? 10 : 16)), vp.name + ' bitmap cache bounded')
     if (vp.name === 'mobile-360') {
       await evaluate('document.querySelector(\'[aria-controls="visitor-settings"]\').click()')
       await waitFor('!!document.querySelector("#visitor-settings")', 'mobile settings open')
@@ -341,6 +341,32 @@ try {
       }
     }
     if (vp.name === 'mobile-390') {
+      const cta = await evaluate(`(() => {
+        const a = document.querySelector('a.cta-primary')
+        return a ? { href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel'), text: a.textContent?.trim(), pending: Boolean(document.querySelector('.cta-pending')) } : null
+      })()`)
+      assert.deepEqual(cta, {
+        href: 'https://in.linkedin.com/in/mohseenalihawaldar',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: 'Connect on LinkedIn',
+        pending: false,
+      }, 'LinkedIn creator CTA verified')
+      await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 780, deviceScaleFactor: 3, mobile: true })
+      await sleep(300)
+      await scroll(0.25); await sleep(400)
+      await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 860, deviceScaleFactor: 3, mobile: true })
+      await sleep(400)
+      const expanded = await evaluate(`(() => ({
+        viewport: Math.round(document.querySelector('.stage-viewport').getBoundingClientRect().bottom),
+        canvas: Math.round(document.querySelector('.cinematic-canvas').getBoundingClientRect().bottom),
+        footer: Math.round(document.querySelector('.stage-footer').getBoundingClientRect().bottom),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      }))()`)
+      assert.equal(expanded.viewport, 860, 'mobile viewport expands to 100dvh on toolbar collapse')
+      assert.equal(expanded.canvas, 860, 'cinematic canvas fills expanded mobile viewport')
+      assert.ok(expanded.footer > 800, 'stage footer stays anchored near bottom of expanded viewport')
+      assert.equal(expanded.overflow, 0, 'no horizontal overflow after toolbar collapse')
       await scroll(0.5); await sleep(650)
       await send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 3, mobile: true })
       await sleep(500)

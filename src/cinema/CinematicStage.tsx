@@ -79,6 +79,7 @@ function createMotes(count: number): AmbientMote[] {
 
 export default function CinematicStage({ media, chapters, defaultDistance, opening }: Props) {
   const stage = useRef<HTMLElement>(null)
+  const viewport = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const intro = useRef<HTMLDivElement>(null)
@@ -239,11 +240,12 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
 
   useLayoutEffect(() => {
     const element = stage.current!
+    const viewportEl = viewport.current!
     const moteCanvas = ambientCanvas.current!
     const moteCtx = moteCanvas.getContext('2d')
     const motes = createMotes(28)
     let motesCleared = true
-    const surface = { width: element.clientWidth, height: element.clientHeight, pixelRatio: devicePixelRatio }
+    const surface = { width: viewportEl.clientWidth, height: viewportEl.clientHeight, pixelRatio: devicePixelRatio }
     const resize = new ResizeObserver(([entry]) => {
       const nextW = Math.max(1, entry.contentRect.width)
       const nextH = Math.max(1, entry.contentRect.height)
@@ -260,7 +262,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
         }
       }
     })
-    resize.observe(element)
+    resize.observe(viewportEl)
 
     const onTouch = () => { touchInput.current = true }
     const onWheel = () => { touchInput.current = false }
@@ -411,6 +413,13 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
           if (i === chapterIndex) {
             btn.dataset.active = 'true'
             btn.setAttribute('aria-current', 'step')
+            const rail = btn.parentElement
+            if (rail && rail.scrollWidth > rail.clientWidth) {
+              rail.scrollTo({
+                left: btn.offsetLeft - (rail.clientWidth - btn.offsetWidth) / 2,
+                behavior: reduced ? 'auto' : 'smooth',
+              })
+            }
           } else {
             delete btn.dataset.active
             btn.removeAttribute('aria-current')
@@ -518,6 +527,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
 
   return <>
     <section className="stage" ref={stage} aria-label="Aethoria — Chapters I through VI">
+      <div className="stage-viewport" ref={viewport}>
       <img className="layer poster" src={poster} alt="" fetchPriority="high"/>
       <canvas className="layer cinematic-canvas" ref={canvas} aria-hidden="true"/>
       <video className="layer cinematic-video" ref={video} muted playsInline preload="none" aria-hidden="true"/>
@@ -659,16 +669,20 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
             <h3 className="conversion-heading">{CREATOR_PROFILE.conversion.heading}</h3>
             <p className="conversion-support">{CREATOR_PROFILE.conversion.supporting}</p>
             <div className="conversion-actions">
-              {CREATOR_PROFILE.conversion.contactHref ? (
-                <a className="cta-primary" href={CREATOR_PROFILE.conversion.contactHref}>
-                  {CREATOR_PROFILE.conversion.ctaLabel}
-                </a>
-              ) : (
-                <div className="cta-pending" aria-label={CREATOR_PROFILE.conversion.ctaLabel}>
-                  <span className="cta-label">{CREATOR_PROFILE.conversion.ctaLabel}</span>
-                  <span className="cta-note">{CREATOR_PROFILE.conversion.pendingNote}</span>
-                </div>
-              )}
+              <a
+                className="cta-primary"
+                href={CREATOR_PROFILE.conversion.contactHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                </svg>
+                <span>{CREATOR_PROFILE.conversion.ctaLabel}</span>
+                <svg className="cta-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </a>
               <button className="restart-link" onClick={() => navigate(0)} aria-label="Return to the opening of Aethoria">
                 {CREATOR_PROFILE.restartLabel}
               </button>
@@ -683,6 +697,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
         </button>
         <div className="journey" aria-label="Chapter progress"><span className="track"><span ref={progressBar}/></span><output aria-live="off" ref={progressText}>00%</output></div>
       </footer>
+      </div>
     </section>
     {Lab && meter && panel && <Suspense fallback={null}><Lab media={media} meter={meter} settings={settings}
       prefersReduced={prefersReduced} previewMotion={previewMotion} setPreviewMotion={setPreviewMotion}

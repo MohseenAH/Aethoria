@@ -16,12 +16,7 @@ export interface CreatorProfile {
     heading: string
     supporting: string
     ctaLabel: string
-    /**
-     * Set to a verified mailto: or https:// URL when ready for public deployment.
-     * When null, no broken link or fabricated contact address is exposed.
-     */
-    contactHref: string | null
-    pendingNote: string
+    contactHref: string
   }
   restartLabel: string
 }
@@ -47,9 +42,8 @@ export const CREATOR_PROFILE: CreatorProfile = {
   conversion: {
     heading: 'Your idea. Our next world.',
     supporting: 'Have something extraordinary in mind?',
-    ctaLabel: "Let's Build Something Extraordinary",
-    contactHref: null,
-    pendingNote: 'Direct contact link configurable in src/cinema/creator.ts',
+    ctaLabel: 'Connect on LinkedIn',
+    contactHref: 'https://in.linkedin.com/in/mohseenalihawaldar',
   },
   restartLabel: 'Return to the Clouds',
 }
