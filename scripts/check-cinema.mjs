@@ -60,7 +60,9 @@ async function settle(label) {
 
 try {
   const portFile = path.join(profile, 'DevToolsActivePort')
-  const port = await until(() => existsSync(portFile) && readFileSync(portFile, 'utf8').split(/\r?\n/)[0], 'browser startup')
+  const port = await until(() => {
+    try { return existsSync(portFile) && readFileSync(portFile, 'utf8').trim().split(/\r?\n/)[0] } catch { return '' }
+  }, 'browser startup')
   const tabs = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json()
   socket = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl)
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
@@ -221,12 +223,14 @@ try {
   await evaluate('document.querySelector(".restart-link").click()')
   await until(async () => (await evaluate('scrollY')) < 10, 'restart returns to top')
 
-  // Test failed-frame recovery on a fresh scene jump in 60-frame mode.
-  await evaluate('window.failFrame = "/chapter4/sequences/01-desert-journey/60/frame-0030.webp"')
+  // Test failed-frame recovery on an uncached 150-frame switch at scene 6 (0.50).
   await scroll(0.50); await sleep(400)
+  await evaluate('window.failFrame = "/chapter4/sequences/01-desert-journey/150/frame-0075.webp"')
+  await choose('150')
   await until(() => evaluate('window.failedOnce === true'), 'injected frame failure')
   await sleep(1700); await settle('failed-frame recovery')
   assert.ok(await evaluate('window.visibleFrame()'), 'visible frame after recovery')
+  await choose('60'); await sleep(400)
 
   await scroll(.04); await sleep(650)
   for (const mode of ['20','60','150','video']) {

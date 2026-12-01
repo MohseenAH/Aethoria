@@ -44,15 +44,20 @@ const externalConfigPath = process.env.ASSET_SCENE_CONFIG
   : (existsSync('scripts/asset-scenes.json') ? 'scripts/asset-scenes.json' : null)
 const externalConfigs = externalConfigPath ? JSON.parse(readFileSync(externalConfigPath, 'utf8')) : {}
 
-function resolveSceneConfig(videoUrl) {
+function resolveSceneVariants(videoUrl) {
   const merged = { ...defaultSceneConfig, ...sceneConfigs[videoUrl], ...externalConfigs[videoUrl] }
   const frameCounts = Array.isArray(merged.frameCounts) ? merged.frameCounts : [merged.frameCount ?? 150]
-  return {
-    frameCounts: [...new Set(frameCounts.map(Number))].sort((a, b) => a - b),
-    maxWidth: Number(merged.maxWidth ?? maxWidth),
-    quality: Number(merged.quality ?? frameQuality),
-    compressionLevel: Number(merged.compressionLevel ?? compressionLevel),
+  const baseWidth = Number(merged.maxWidth ?? maxWidth)
+  const baseQuality = Number(merged.quality ?? frameQuality)
+  const baseCompression = Number(merged.compressionLevel ?? compressionLevel)
+  const variants = [...new Set(frameCounts.map(Number))]
+    .sort((a, b) => a - b)
+    .map(targetCount => ({ targetCount, maxWidth: baseWidth, quality: baseQuality, compressionLevel: baseCompression }))
+  // Include a 960px mobile Performance derivative for 60-frame sequences.
+  if (variants.some(v => v.targetCount === 60) && baseWidth > 960) {
+    variants.unshift({ targetCount: 60, maxWidth: 960, quality: 76, compressionLevel: baseCompression })
   }
+  return variants
 }
 
 function run(tool, args) {
@@ -193,16 +198,17 @@ function prepare(stage) {
   }
 
   for (const video of videos) {
-    const config = resolveSceneConfig(video.url)
+    const variants = resolveSceneVariants(video.url)
     const prevVideo = previousManifest?.videos.find(v => v.url === video.url)
-    const missingOrChanged = config.frameCounts.filter(targetCount => {
-      const existing = previousManifest?.sequences.find(s =>
-        s.sourceUrl === video.url &&
-        s.targetCount === targetCount &&
-        (s.maxWidth ?? previousManifest.settings?.frameMaxWidth ?? maxWidth) === config.maxWidth &&
-        (s.quality ?? previousManifest.settings?.frameQuality ?? frameQuality) === config.quality &&
-        (s.compressionLevel ?? compressionLevel) === config.compressionLevel
-      )
+    const findExisting = variant => previousManifest?.sequences.find(s =>
+      s.sourceUrl === video.url &&
+      s.targetCount === variant.targetCount &&
+      (s.maxWidth ?? previousManifest.settings?.frameMaxWidth ?? maxWidth) === variant.maxWidth &&
+      (s.quality ?? previousManifest.settings?.frameQuality ?? frameQuality) === variant.quality &&
+      (s.compressionLevel ?? compressionLevel) === variant.compressionLevel
+    )
+    const missingOrChanged = variants.filter(variant => {
+      const existing = findExisting(variant)
       return !(existing && prevVideo?.sha256 === video.sha256 && existing.frames.every(f => existsSync(f.path)))
     })
     const timeline = missingOrChanged.length
@@ -213,21 +219,16 @@ function prepare(stage) {
       throw new Error('Invalid video timeline: ' + video.sourcePath)
     }
 
-    for (const targetCount of config.frameCounts) {
-      const existing = previousManifest?.sequences.find(s =>
-        s.sourceUrl === video.url &&
-        s.targetCount === targetCount &&
-        (s.maxWidth ?? previousManifest.settings?.frameMaxWidth ?? maxWidth) === config.maxWidth &&
-        (s.quality ?? previousManifest.settings?.frameQuality ?? frameQuality) === config.quality &&
-        (s.compressionLevel ?? compressionLevel) === config.compressionLevel
-      )
+    for (const variant of variants) {
+      const existing = findExisting(variant)
       if (existing && prevVideo?.sha256 === video.sha256 && existing.frames.every(f => existsSync(f.path))) {
         sequences.push(existing)
         continue
       }
-      const indices = sample(timeline, targetCount)
+      const indices = sample(timeline, variant.targetCount)
       const relative = video.url.slice('/assets/'.length)
-      const dir = relative.replace('/videos/', '/sequences/').replace(/\.mp4$/i, '') + '/' + targetCount
+      const suffix = variant.maxWidth < maxWidth ? `${variant.targetCount}-${variant.maxWidth}` : String(variant.targetCount)
+      const dir = relative.replace('/videos/', '/sequences/').replace(/\.mp4$/i, '') + '/' + suffix
       // Group terms to stay within FFmpeg's expression nesting limit.
       const groups = []
       for (let start = 0; start < indices.length; start += 16) {
@@ -235,14 +236,14 @@ function prepare(stage) {
         groups.push('(' + terms.join('+') + ')')
       }
       const select = groups.join('+')
-      const filter = "select='" + select + "',scale=w='min(iw," + config.maxWidth + ")':h=-2:flags=lanczos:out_range=tv"
+      const filter = "select='" + select + "',scale=w='min(iw," + variant.maxWidth + ")':h=-2:flags=lanczos:out_range=tv"
       const pattern = stage + '/' + dir + '/frame-%04d.webp'
       encode(video.sourcePath, ['-vf', filter, '-fps_mode', 'passthrough', '-start_number', '1'],
-        pattern, ['-quality', String(config.quality), '-compression_level', String(config.compressionLevel)])
+        pattern, ['-quality', String(variant.quality), '-compression_level', String(variant.compressionLevel)])
       const files = filesUnder(stage + '/' + dir)
       if (files.length !== indices.length) throw new Error('Unexpected sequence length: ' + dir)
       const { width, height } = probe(files[0], 'stream=width,height').streams[0]
-      if (width > config.maxWidth || width > video.width) {
+      if (width > variant.maxWidth || width > video.width) {
         throw new Error(`Sequence width ${width} exceeds allowed bounds for ${dir}`)
       }
       verifyDecodedSequence(pattern, indices.length, width, height)
@@ -252,8 +253,8 @@ function prepare(stage) {
           sourcePts: timeline[sourceFrameIndex].pts, timestampSeconds: Number(timeline[sourceFrameIndex].pts_time) })
       })
       sequences.push({ sourcePath: video.sourcePath, sourceUrl: video.url, timeBase: video.timeBase,
-        targetCount, frameCount: frames.length, maxWidth: config.maxWidth, quality: config.quality,
-        compressionLevel: config.compressionLevel, width, height,
+        targetCount: variant.targetCount, frameCount: frames.length, maxWidth: variant.maxWidth, quality: variant.quality,
+        compressionLevel: variant.compressionLevel, width, height,
         sizeBytes: frames.reduce((n, f) => n + f.sizeBytes, 0), frames })
     }
   }

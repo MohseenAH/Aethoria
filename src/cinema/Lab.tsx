@@ -31,7 +31,9 @@ export default function Lab({ settings, media, meter, change, close, prefersRedu
   return <aside className="lab" aria-label="Performance laboratory">
     <header><h2>Performance laboratory</h2><button onClick={close} aria-label="Close performance panel">×</button></header>
     <label>Renderer<select value={native ? 'video' : settings.sceneModes[scene]} onChange={e => change({ mode: e.target.value === 'video' ? 'video' : Number(e.target.value), sceneModes: settings.sceneModes.map((n, i) => i === scene && e.target.value !== 'video' ? Number(e.target.value) : n) })}>
-      {current.sequences.map(s => <option value={s.frameCount} key={s.frameCount}>Canvas · {s.frameCount} frames</option>)}
+      {current.sequences.filter((s, i, arr) => arr.findIndex(x => x.frameCount === s.frameCount) === i).map(s => (
+        <option value={s.frameCount} key={s.frameCount}>Canvas · {s.frameCount} frames</option>
+      ))}
       <option value="video">Native MP4</option>
     </select></label>
     {prefersReduced && <label className="check"><input type="checkbox" checked={previewMotion}

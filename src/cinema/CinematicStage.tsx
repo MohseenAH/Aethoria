@@ -220,7 +220,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
 
   useLayoutEffect(() => {
     const screen = canvas.current!, player = video.current!
-    const seq = combineScenes(media, settings.sceneModes, windows)
+    const seq = combineScenes(media, settings.sceneModes, windows, deviceProfile.isMobile ? 960 : 1280)
     meter?.reset(settings.mode === 'video' ? media.map(m => m.video.url) : seq.frames.map(frame => frame.url))
     if (reduced) {
       screen.style.opacity = '0'
@@ -388,7 +388,14 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
 
       // Adaptive quality evaluation in Auto mode (when no dev ?renderer= override is active).
       if (!reduced && !liveDevOverride.current && liveQualityMode.current === 'auto' && renderer.current) {
-        const nextTier = autoController.evaluate(now, dt, renderer.current.stats, delta, liveDevice.current)
+        const nextTier = autoController.evaluate(
+          now,
+          dt,
+          renderer.current.stats,
+          delta,
+          liveDevice.current,
+          renderer.current.stats.avgFetchMs ?? 0,
+        )
         if (nextTier !== (config.mode === 150 ? 'cinematic' : 'performance')) {
           setAutoTier(nextTier)
         }

@@ -53,6 +53,7 @@ export function frameCountForQuality(tier: 'performance' | 'cinematic'): number 
 export class AutoQualityController {
   private tier: 'performance' | 'cinematic' = 'performance'
   private lastSwitchAt = 0
+  private lastStarveAt = 0
   private healthySince = 0
   private strainedSince = 0
   private activeScrollTicks = 0
@@ -69,6 +70,7 @@ export class AutoQualityController {
   reset(initial: 'performance' | 'cinematic' = 'performance') {
     this.tier = initial
     this.lastSwitchAt = 0
+    this.lastStarveAt = 0
     this.healthySince = 0
     this.strainedSince = 0
     this.activeScrollTicks = 0
@@ -81,39 +83,43 @@ export class AutoQualityController {
     stats: Delivery,
     scrollDelta: number,
     device: DeviceProfile,
+    avgFetchMs = 0,
   ): 'performance' | 'cinematic' {
     const isSlowFrame = dtSeconds > 0.034
+    const isLagging = stats.requested !== null && stats.displayed !== null && stats.requested !== stats.displayed
     const isStrained =
       stats.status === 'Retrying frame' ||
+      isLagging ||
       (stats.status === 'Loading frame' && stats.pending !== undefined && stats.pending >= 2) ||
       isSlowFrame
 
     if (isStrained) {
+      this.lastStarveAt = now
       if (!this.strainedSince) this.strainedSince = now
-      if (now - this.strainedSince >= 1200) this.underStrain = true
+      if (now - this.strainedSince >= 1000) this.underStrain = true
     } else {
       this.strainedSince = 0
       this.underStrain = false
     }
 
-    if (this.lastSwitchAt && now - this.lastSwitchAt < 8000) return this.tier
+    if (this.lastSwitchAt && now - this.lastSwitchAt < 12000) return this.tier
 
-    const canUpgrade = networkAllowsCinematic() && device.tier !== 'constrained-mobile'
+    // Never upgrade over high-latency connections (> 75ms average RTT+download) or on mobile/constrained devices.
+    const fastNet = avgFetchMs === 0 || avgFetchMs <= 75
+    const canUpgrade = networkAllowsCinematic() && !device.isMobile && fastNet
 
     if (this.tier === 'performance') {
-      if (!canUpgrade || isStrained) {
+      if (!canUpgrade || isStrained || (this.lastStarveAt && now - this.lastStarveAt < 5000)) {
         this.healthySince = 0
-        this.activeScrollTicks = 0
+        if (isStrained) this.activeScrollTicks = 0
         return this.tier
       }
-      // Mobile Auto mode requires evidence of healthy active-scroll rendering rather than idle time.
-      if (Math.abs(scrollDelta) > 0.0002 && stats.status === 'Ready') {
+      if (Math.abs(scrollDelta) > 0.0002 && stats.status === 'Ready' && !isLagging) {
         this.activeScrollTicks++
       }
-      const scrollEvidenceMet = !device.isMobile || this.activeScrollTicks >= 6
-      if (stats.status === 'Ready' && stats.displayed !== null && scrollEvidenceMet) {
+      if (this.activeScrollTicks >= 12 && stats.status === 'Ready' && stats.displayed !== null) {
         if (!this.healthySince) this.healthySince = now
-        else if (now - this.healthySince >= 2600 && Math.abs(scrollDelta) < 0.0025) {
+        else if (now - this.healthySince >= 3000 && Math.abs(scrollDelta) < 0.001) {
           this.tier = 'cinematic'
           this.lastSwitchAt = now
           this.healthySince = 0
@@ -124,8 +130,8 @@ export class AutoQualityController {
       return this.tier
     }
 
-    // Currently in 'cinematic' (150f): fall back on sustained loading/decoding/frame-time strain.
-    if (!canUpgrade || (isStrained && this.strainedSince && now - this.strainedSince >= 1600 && Math.abs(scrollDelta) < 0.004)) {
+    // Currently in 'cinematic' (150f): fall back on sustained starvation or high network latency.
+    if (!canUpgrade || (isStrained && this.strainedSince && now - this.strainedSince >= 1200)) {
       this.tier = 'performance'
       this.lastSwitchAt = now
       this.strainedSince = 0

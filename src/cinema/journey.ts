@@ -110,8 +110,16 @@ export function activeBoundaryVeil(journeyTime: number, media: ChapterMedia[], w
   return { kind: strongestKind, opacity: strongestOpacity }
 }
 
-export function combineScenes(media: ChapterMedia[], counts: number[], windows: SceneWindow[]): Sequence {
-  const sequences = media.map((m, i) => m.sequences.find(s => s.frameCount === counts[i]) ?? m.sequences.at(-1)!)
+export function combineScenes(media: ChapterMedia[], counts: number[], windows: SceneWindow[], preferMaxWidth = 1280): Sequence {
+  const sequences = media.map((m, i) => {
+    const matching = m.sequences.filter(s => s.frameCount === counts[i])
+    if (matching.length > 1) {
+      const mobileFit = matching.find(s => s.width <= preferMaxWidth)
+      if (mobileFit && preferMaxWidth < 1280) return mobileFit
+      return matching.at(-1)!
+    }
+    return matching[0] ?? m.sequences.at(-1)!
+  })
   const frames = sequences.flatMap((s, scene) => {
     const startTime = windows[scene].startTime
     return s.frames.map(f => ({

@@ -6,8 +6,10 @@ export interface DeviceProfile {
   isPortrait: boolean
   isTouch: boolean
   cacheBudgetBytes: number
+  compressedBudgetBytes: number
   maxCachedFrames: number
   maxConcurrent: number
+  maxDecodeConcurrent: number
   prefetchAhead: number
   prefetchBehind: number
   canvasMaxPixels: number
@@ -37,10 +39,12 @@ export function detectDeviceProfile(width = window.innerWidth, height = window.i
       isPortrait,
       isTouch: coarse,
       cacheBudgetBytes: 56 * 1024 * 1024,
+      compressedBudgetBytes: 36 * 1024 * 1024,
       maxCachedFrames: 16,
-      maxConcurrent: 3,
-      prefetchAhead: 8,
-      prefetchBehind: 2,
+      maxConcurrent: 6,
+      maxDecodeConcurrent: 2,
+      prefetchAhead: 12,
+      prefetchBehind: 4,
       canvasMaxPixels: 3_000_000,
       dprCap: 1.5,
     }
@@ -60,9 +64,11 @@ export function detectDeviceProfile(width = window.innerWidth, height = window.i
       isPortrait,
       isTouch: true,
       cacheBudgetBytes: 20 * 1024 * 1024,
-      maxCachedFrames: 6,
-      maxConcurrent: 2,
-      prefetchAhead: 4,
+      compressedBudgetBytes: 12 * 1024 * 1024,
+      maxCachedFrames: 8,
+      maxConcurrent: 4,
+      maxDecodeConcurrent: 1,
+      prefetchAhead: 6,
       prefetchBehind: 2,
       canvasMaxPixels: 1_000_000,
       dprCap: 1.25,
@@ -75,10 +81,12 @@ export function detectDeviceProfile(width = window.innerWidth, height = window.i
     isPortrait,
     isTouch: true,
     cacheBudgetBytes: 32 * 1024 * 1024,
-    maxCachedFrames: 10,
-    maxConcurrent: 3,
-    prefetchAhead: 6,
-    prefetchBehind: 2,
+    compressedBudgetBytes: 20 * 1024 * 1024,
+    maxCachedFrames: 12,
+    maxConcurrent: 5,
+    maxDecodeConcurrent: 2,
+    prefetchAhead: 8,
+    prefetchBehind: 3,
     canvasMaxPixels: 1_800_000,
     dprCap: 1.5,
   }
