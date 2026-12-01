@@ -200,10 +200,31 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     return () => mq.removeEventListener('change', change)
   }, [])
 
+  const fullscreenSupported = typeof document !== 'undefined'
+    && Boolean(document.fullscreenEnabled && document.documentElement?.requestFullscreen)
+
   useEffect(() => {
-    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    let raf = 0
+    const onFs = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement))
+      const st = trigger.current
+      if (!st) return
+      const progress = st.progress
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        ScrollTrigger.refresh()
+        const refreshed = trigger.current
+        if (refreshed) {
+          refreshed.scroll(refreshed.start + progress * (refreshed.end - refreshed.start))
+          refreshed.update()
+        }
+      })
+    }
     document.addEventListener('fullscreenchange', onFs)
-    return () => document.removeEventListener('fullscreenchange', onFs)
+    return () => {
+      cancelAnimationFrame(raf)
+      document.removeEventListener('fullscreenchange', onFs)
+    }
   }, [])
 
   useEffect(() => {
@@ -520,9 +541,9 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   }
 
   function toggleFullscreen() {
-    if (!document.fullscreenEnabled) return
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void stage.current?.requestFullscreen()
+    if (!fullscreenSupported) return
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+    else void document.documentElement.requestFullscreen().catch(() => {})
   }
 
   return <>
@@ -558,7 +579,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
             </div>
           </nav>
           <div className="mast-actions">
-            {document.fullscreenEnabled && (
+            {fullscreenSupported && (
               <button
                 type="button"
                 className="icon-btn"

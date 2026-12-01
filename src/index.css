@@ -8,6 +8,7 @@
   --gold: #dfc28b;
   --sans: "Segoe UI", system-ui, sans-serif;
 }
+html:fullscreen { background: #192220; }
 * { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
 body { min-width: 280px; }
