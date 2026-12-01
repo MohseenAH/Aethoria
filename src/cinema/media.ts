@@ -130,13 +130,15 @@ export interface Delivery {
   loaded: number
   cached: number
   decodedBytes: number
+  compressedBytes: number
+  avgFetchMs: number | null
   seekMs: number | null
   status: string
 }
 
 export const emptyDelivery = (): Delivery => ({
   requested: null, displayed: null, targetTime: 0, shownTime: null, presentations: 0,
-  loaded: 0, cached: 0, decodedBytes: 0, seekMs: null, status: 'Loading',
+  loaded: 0, cached: 0, decodedBytes: 0, compressedBytes: 0, avgFetchMs: null, seekMs: null, status: 'Loading',
 })
 
 export interface Surface { width: number; height: number; pixelRatio: number }
