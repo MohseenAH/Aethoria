@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import type { ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { AutoExploreController, nowMs } from './autoExplore'
+import type { AutoExploreSpeed, AutoExploreStatus } from './autoExplore'
 import { canvasRenderer } from './canvas'
 import type { SceneFocalMap } from './canvas'
 import { CREATOR_CHAPTER, PRODUCTION_FRAME_COUNT } from './chapters'
@@ -110,6 +112,9 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   const [qualityMode, setQualityMode] = useState<QualityMode>(() => readQualityPreference())
   const [autoTier, setAutoTier] = useState<'performance' | 'cinematic'>('performance')
   const [deviceProfile, setDeviceProfile] = useState<DeviceProfile>(() => detectDeviceProfile())
+  const [autoStatus, setAutoStatus] = useState<AutoExploreStatus>('idle')
+  const [autoSpeed, setAutoSpeed] = useState<AutoExploreSpeed>(1)
+  const [activeChapterIdx, setActiveChapterIdx] = useState(0)
   const autoController = useMemo(() => new AutoQualityController(), [])
 
   const devRendererQuery = import.meta.env.DEV ? new URLSearchParams(location.search).get('renderer') : null
@@ -118,6 +123,10 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
   const narrativeBeats = useMemo<NarrativeBeat[]>(
     () => chapters.flatMap(ch => ch.narrative ?? []),
     [chapters],
+  )
+  const autoExplore = useMemo(
+    () => new AutoExploreController(windows, chapters, narrativeBeats),
+    [windows, chapters, narrativeBeats],
   )
   const sceneFocals = useMemo<SceneFocalMap>(() => ({
     desktop: media.map(m => m.config.focalPoint?.desktop ?? [0.5, 0.5]),
@@ -159,23 +168,44 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
 
   const live = useRef(settings)
   const liveQualityMode = useRef(qualityMode)
+  const liveEffectiveTier = useRef(effectiveTier)
   const liveDevOverride = useRef(Boolean(devRendererQuery))
   const liveDevice = useRef(deviceProfile)
   const touchInput = useRef(deviceProfile.isTouch)
+  const liveAutoStatus = useRef<AutoExploreStatus>('idle')
+  const programmaticScrollUntil = useRef(0)
+  const lastAutoScrollY = useRef(-1)
+
+  function syncAutoStatus(next: AutoExploreStatus) {
+    if (liveAutoStatus.current !== next) {
+      liveAutoStatus.current = next
+      setAutoStatus(next)
+    }
+  }
 
   useLayoutEffect(() => {
     const distanceChanged = live.current.distance !== settings.distance
     live.current = settings
     liveQualityMode.current = qualityMode
+    liveEffectiveTier.current = effectiveTier
     liveDevice.current = deviceProfile
     const st = trigger.current
     if (distanceChanged && st) {
       const position = st.progress
+      programmaticScrollUntil.current = performance.now() + 250
       ScrollTrigger.refresh()
-      st.scroll(st.start + position * (st.end - st.start))
+      const nextY = Math.round(st.start + position * (st.end - st.start))
+      lastAutoScrollY.current = nextY
+      st.scroll(nextY)
       st.update()
     }
-  }, [settings, qualityMode, deviceProfile])
+  }, [settings, qualityMode, effectiveTier, deviceProfile])
+
+  useEffect(() => {
+    if (reduced && liveAutoStatus.current !== 'idle') {
+      syncAutoStatus(autoExplore.stop())
+    }
+  }, [reduced, autoExplore])
 
   // Sync sceneModes whenever qualityMode or autoTier changes (unless dev ?renderer= override is active).
   useEffect(() => {
@@ -212,10 +242,13 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       const progress = st.progress
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
+        programmaticScrollUntil.current = performance.now() + 250
         ScrollTrigger.refresh()
         const refreshed = trigger.current
         if (refreshed) {
-          refreshed.scroll(refreshed.start + progress * (refreshed.end - refreshed.start))
+          const nextY = Math.round(refreshed.start + progress * (refreshed.end - refreshed.start))
+          lastAutoScrollY.current = nextY
+          refreshed.scroll(nextY)
           refreshed.update()
         }
       })
@@ -285,10 +318,39 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     })
     resize.observe(viewportEl)
 
-    const onTouch = () => { touchInput.current = true }
-    const onWheel = () => { touchInput.current = false }
-    window.addEventListener('touchstart', onTouch, { passive: true })
+    const pauseOnUserInput = () => {
+      if (liveAutoStatus.current === 'priming' || liveAutoStatus.current === 'playing' || liveAutoStatus.current === 'buffering') {
+        syncAutoStatus(autoExplore.pause())
+      }
+    }
+    const isInteractivePanel = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest('.visitor-settings, .lab, .auto-pill'))
+
+    const onTouchStart = () => { touchInput.current = true }
+    const onTouchMove = (e: TouchEvent) => {
+      touchInput.current = true
+      if (!isInteractivePanel(e.target)) pauseOnUserInput()
+    }
+    const onWheel = (e: WheelEvent) => {
+      touchInput.current = false
+      if (!isInteractivePanel(e.target)) pauseOnUserInput()
+    }
+    const onManualKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) return
+      if (e.target instanceof Element && e.target.closest('button, select, input, a, .auto-pill, .visitor-settings, .lab')) return
+      pauseOnUserInput()
+    }
+    const onManualScroll = () => {
+      if (performance.now() <= programmaticScrollUntil.current) return
+      if (lastAutoScrollY.current >= 0 && Math.abs(window.scrollY - lastAutoScrollY.current) <= 4) return
+      pauseOnUserInput()
+    }
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
     window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('keydown', onManualKey)
+    window.addEventListener('scroll', onManualScroll, { passive: true })
 
     let timeline!: gsap.core.Timeline
     const context = gsap.context(() => {
@@ -388,7 +450,10 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     const staticStats = emptyDelivery()
     staticStats.status = 'Reduced motion · poster'
 
-    const onVisibility = () => { if (!document.hidden) previous = performance.now() }
+    const onVisibility = () => {
+      if (document.hidden) pauseOnUserInput()
+      else previous = performance.now()
+    }
     document.addEventListener('visibilitychange', onVisibility)
 
     function tick() {
@@ -396,10 +461,37 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       const now = performance.now()
       const dt = Math.min(0.25, (now - previous) / 1000)
       previous = now
-      const config = live.current, target = st.progress
+      const config = live.current
+      const isAutoRunning = !reduced && (
+        liveAutoStatus.current === 'priming'
+        || liveAutoStatus.current === 'playing'
+        || liveAutoStatus.current === 'buffering'
+      )
+
+      if (isAutoRunning && renderer.current) {
+        const step = autoExplore.step(
+          now,
+          dt,
+          st.progress,
+          renderer.current.stats,
+          liveDevice.current,
+          liveEffectiveTier.current,
+          config.mode === 'video',
+        )
+        syncAutoStatus(step.status)
+        if (step.nextProgress !== null) {
+          const nextY = Math.round(st.start + step.nextProgress * (st.end - st.start))
+          programmaticScrollUntil.current = now + 180
+          lastAutoScrollY.current = nextY
+          st.scroll(nextY)
+          st.update()
+        }
+      }
+
+      const target = st.progress
       const delta = target - playhead
       const activeSmoothing = touchInput.current ? Math.min(config.smoothing, 0.08) : config.smoothing
-      if (reduced || activeSmoothing === 0 || Math.abs(delta) < 0.00005) playhead = target
+      if (reduced || activeSmoothing === 0 || Math.abs(delta) < 0.00005 || isAutoRunning) playhead = target
       else playhead += delta * -Math.expm1(-3 * dt / activeSmoothing)
 
       timeline.progress(playhead)
@@ -411,6 +503,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
 
       // Adaptive quality evaluation in Auto mode (when no dev ?renderer= override is active).
       if (!reduced && !liveDevOverride.current && liveQualityMode.current === 'auto' && renderer.current) {
+        const nearBoundary = (renderer.current.stats.readiness?.currentSceneRemaining ?? 99) <= 10
         const nextTier = autoController.evaluate(
           now,
           dt,
@@ -418,6 +511,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
           delta,
           liveDevice.current,
           renderer.current.stats.avgFetchMs ?? 0,
+          nearBoundary,
         )
         if (nextTier !== (config.mode === 150 ? 'cinematic' : 'performance')) {
           setAutoTier(nextTier)
@@ -428,6 +522,7 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
       const chapterIndex = pos.chapterIndex
       if (chapterIndex !== lastChapter) {
         lastChapter = chapterIndex
+        setActiveChapterIdx(chapterIndex)
         indicator.current!.textContent = 'Chapter ' + chapters[chapterIndex].numeral
         navButtons.current.forEach((btn, i) => {
           if (!btn) return
@@ -502,22 +597,76 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     return () => {
       gsap.ticker.remove(tick)
       document.removeEventListener('visibilitychange', onVisibility)
-      window.removeEventListener('touchstart', onTouch)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
       window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('keydown', onManualKey)
+      window.removeEventListener('scroll', onManualScroll)
       resize.disconnect()
       context.revert()
       trigger.current = null
     }
-  }, [media, chapters, narrativeBeats, windows, reduced, meter, autoController])
+  }, [media, chapters, narrativeBeats, windows, reduced, meter, autoController, autoExplore])
 
-  function navigate(progress: number) {
+  function chapterTargetProgress(ch: ChapterConfig): number {
+    if (ch.overlay) return sceneProgressToScroll(ch.overlay.sceneIndex, ch.overlay.navAt, windows)
+    if (ch.navEpilogueProgress != null) return epilogueProgressToScroll(ch.navEpilogueProgress, windows)
+    return 0
+  }
+
+  function navigate(progress: number, manual = true) {
+    if (manual) syncAutoStatus(autoExplore.pause())
     const st = trigger.current
-    if (st) window.scrollTo({ top: st.start + progress * (st.end - st.start), behavior: reduced ? 'instant' : 'smooth' })
+    if (!st) return
+    const nextY = Math.round(st.start + progress * (st.end - st.start))
+    if (manual) {
+      window.scrollTo({ top: nextY, behavior: reduced ? 'instant' : 'smooth' })
+    } else {
+      programmaticScrollUntil.current = nowMs() + 250
+      lastAutoScrollY.current = nextY
+      st.scroll(nextY)
+      st.update()
+    }
   }
 
   function navigateChapter(ch: ChapterConfig) {
-    if (ch.overlay) navigate(sceneProgressToScroll(ch.overlay.sceneIndex, ch.overlay.navAt, windows))
-    else if (ch.navEpilogueProgress != null) navigate(epilogueProgressToScroll(ch.navEpilogueProgress, windows))
+    navigate(chapterTargetProgress(ch), true)
+  }
+
+  function handleAutoToggle() {
+    if (reduced) return
+    const st = trigger.current
+    if (st && st.progress >= 0.995 && (autoStatus === 'idle' || autoStatus === 'completed')) {
+      navigate(0, false)
+    }
+    if (autoStatus === 'priming' || autoStatus === 'playing' || autoStatus === 'buffering') {
+      syncAutoStatus(autoExplore.pause())
+    } else if (autoStatus === 'paused') {
+      syncAutoStatus(autoExplore.resume())
+    } else {
+      setSettingsOpen(false)
+      syncAutoStatus(autoExplore.start())
+    }
+  }
+
+  function handleAutoStepChapter(deltaChapter: -1 | 1) {
+    const targetIdx = Math.max(0, Math.min(chapters.length - 1, activeChapterIdx + deltaChapter))
+    const targetProgress = deltaChapter < 0 && targetIdx === 0 && activeChapterIdx === 0
+      ? 0
+      : chapterTargetProgress(chapters[targetIdx])
+    navigate(targetProgress, false)
+    if (autoStatus === 'playing' || autoStatus === 'buffering') {
+      syncAutoStatus(autoExplore.start())
+    }
+  }
+
+  function handleAutoSpeed(speed: AutoExploreSpeed) {
+    autoExplore.setSpeed(speed)
+    setAutoSpeed(speed)
+  }
+
+  function handleAutoClose() {
+    syncAutoStatus(autoExplore.stop())
   }
 
   function handleQualityChange(mode: QualityMode) {
@@ -545,6 +694,9 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
     else void document.documentElement.requestFullscreen().catch(() => {})
   }
+
+  const isAutoPlaying = autoStatus === 'priming' || autoStatus === 'playing' || autoStatus === 'buffering'
+  const showAutoBar = !reduced && autoStatus !== 'idle' && autoStatus !== 'completed'
 
   return <>
     <section className="stage" ref={stage} aria-label="Aethoria — Chapters I through VI">
@@ -579,6 +731,26 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
             </div>
           </nav>
           <div className="mast-actions">
+            <button
+              type="button"
+              className="icon-btn auto-toggle"
+              data-active={isAutoPlaying ? 'true' : undefined}
+              disabled={reduced}
+              onClick={handleAutoToggle}
+              aria-pressed={isAutoPlaying}
+              aria-label={reduced
+                ? 'Auto Explore unavailable in reduced motion'
+                : isAutoPlaying ? 'Pause Auto Explore' : 'Start Auto Explore'}
+              title={reduced
+                ? 'Unavailable in reduced motion'
+                : isAutoPlaying ? 'Pause Auto Explore' : 'Auto Explore'}
+            >
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                {isAutoPlaying
+                  ? <path fill="currentColor" stroke="none" d="M5 3.5h2.6v11H5zM10.4 3.5H13v11h-2.6z"/>
+                  : <path fill="currentColor" stroke="none" d="M5.5 3.6l8.6 5.4-8.6 5.4z"/>}
+              </svg>
+            </button>
             {fullscreenSupported && (
               <button
                 type="button"
@@ -601,7 +773,11 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
               aria-controls="visitor-settings"
               aria-label="Experience settings"
               title="Settings"
-              onClick={() => setSettingsOpen(o => !o)}
+              onClick={() => setSettingsOpen(o => {
+                const next = !o
+                if (next && isAutoPlaying) syncAutoStatus(autoExplore.pause())
+                return next
+              })}
             >
               <svg viewBox="0 0 18 18" aria-hidden="true">
                 <circle cx="9" cy="9" r="2.6"/>
@@ -611,6 +787,73 @@ export default function CinematicStage({ media, chapters, defaultDistance, openi
           </div>
         </div>
       </header>
+
+      {showAutoBar && (
+        <div className="auto-pill" role="region" aria-label="Auto Explore playback controls">
+          <button
+            type="button"
+            className="auto-play-btn"
+            onClick={handleAutoToggle}
+            aria-label={isAutoPlaying ? 'Pause Auto Explore' : 'Resume Auto Explore'}
+          >
+            <svg viewBox="0 0 18 18" aria-hidden="true">
+              {isAutoPlaying
+                ? <path fill="currentColor" d="M5 3.5h2.6v11H5zM10.4 3.5H13v11h-2.6z"/>
+                : <path fill="currentColor" d="M5.5 3.6l8.6 5.4-8.6 5.4z"/>}
+            </svg>
+            <span>
+              {autoStatus === 'buffering' || autoStatus === 'priming'
+                ? 'Buffering…'
+                : isAutoPlaying ? 'Pause' : 'Resume'}
+            </span>
+          </button>
+          <span className="sr-only" aria-live="polite">
+            {autoStatus === 'buffering' || autoStatus === 'priming' ? 'Buffering cinematic frames' : ''}
+          </span>
+          <div className="auto-step" role="group" aria-label="Chapter step">
+            <button
+              type="button"
+              onClick={() => handleAutoStepChapter(-1)}
+              disabled={activeChapterIdx <= 0}
+              aria-label="Previous chapter"
+              title="Previous chapter"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() => handleAutoStepChapter(1)}
+              disabled={activeChapterIdx >= chapters.length - 1}
+              aria-label="Next chapter"
+              title="Next chapter"
+            >
+              ›
+            </button>
+          </div>
+          <div className="auto-speeds" role="group" aria-label="Playback speed">
+            {([0.75, 1, 1.5] as const).map(s => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={autoSpeed === s}
+                aria-label={`Playback speed ${s}x`}
+                onClick={() => handleAutoSpeed(s)}
+              >
+                {s}×
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="auto-close"
+            onClick={handleAutoClose}
+            aria-label="Exit Auto Explore"
+            title="Exit Auto Explore"
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       {settingsOpen && (
         <SettingsPopover

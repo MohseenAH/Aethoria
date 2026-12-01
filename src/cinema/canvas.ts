@@ -80,10 +80,12 @@ export function canvasRenderer(
   const everLoaded = new Set<number>()
 
   const capacity = Math.max(2, Math.min(profile.maxCachedFrames, Math.floor(profile.cacheBudgetBytes / (width * height * 4))))
+  const sceneLast = new Map<number, number>()
+  for (let i = 0; i < frames.length; i++) sceneLast.set(frames[i].scene ?? 0, i)
   let wanted: number[] = []
   let alive = true, previous = -1, direction = 1, drawn = -1, lastMix = -1, lastPartner = -1
   let lastFocalX = 0.5, lastFocalY = 0.5, lastTickAt = 0
-  let ewmaFetchMs = 0
+  let ewmaFetchMs = 0, ewmaDecodeMs = 0
 
   function evictCompressed(anchor: number) {
     while (compressedBytes > profile.compressedBudgetBytes && compressed.size > capacity) {
@@ -147,9 +149,12 @@ export function canvasRenderer(
     const blob = compressed.get(index)
     if (!blob || decoding.has(index) || decoded.has(index)) return
     decoding.add(index)
+    const d0 = performance.now()
     try {
       const image = await decode(blob)
       if (!alive) { release(image); return }
+      const dElapsed = performance.now() - d0
+      ewmaDecodeMs = ewmaDecodeMs ? ewmaDecodeMs * 0.75 + dElapsed * 0.25 : dElapsed
       decoded.set(index, image)
       evictDecoded(previous >= 0 ? previous : index, index)
     } catch {
@@ -201,6 +206,11 @@ export function canvasRenderer(
     }
     if (stride > 1) {
       for (let i = 1; i <= aheadCount; i++) next.push(target + direction * i)
+    }
+    const sceneEnd = sceneLast.get(frames[target]?.scene ?? 0) ?? target
+    if (direction >= 0 && sceneEnd - target <= 14 && sceneEnd + 1 < frames.length) {
+      next.push(sceneEnd + 1)
+      if (sceneEnd + 2 < frames.length) next.push(sceneEnd + 2)
     }
     // Keep wanted bounded to compressed buffer reach, never preloading all 9 scenes.
     wanted = [...new Set(next)].filter(i => i >= 0 && i < frames.length).slice(0, Math.max(capacity + 6, aheadCount + profile.prefetchBehind + 2))
@@ -278,6 +288,35 @@ export function canvasRenderer(
       stats.decodedBytes = decoded.size * width * height * 4
       stats.compressedBytes = compressedBytes
       stats.avgFetchMs = ewmaFetchMs || null
+      stats.avgDecodeMs = ewmaDecodeMs || null
+
+      const maxCompressedScan = Math.max(capacity + 6, 18)
+      let decodedAhead = 0
+      while (decodedAhead < capacity && index + decodedAhead < frames.length && decoded.has(index + decodedAhead)) {
+        decodedAhead++
+      }
+      let compressedAhead = 0
+      while (
+        compressedAhead < maxCompressedScan &&
+        index + compressedAhead < frames.length &&
+        (decoded.has(index + compressedAhead) || compressed.has(index + compressedAhead))
+      ) {
+        compressedAhead++
+      }
+      const curSceneEnd = sceneLast.get(frames[index].scene ?? 0) ?? index
+      const currentSceneRemaining = Math.max(0, curSceneEnd - index)
+      const nextSceneFirst = curSceneEnd + 1
+      const upcomingSceneReady = currentSceneRemaining > 12
+        || nextSceneFirst >= frames.length
+        || decoded.has(nextSceneFirst)
+        || compressed.has(nextSceneFirst)
+      stats.readiness = {
+        decodedAhead,
+        compressedAhead,
+        capacity,
+        currentSceneRemaining,
+        upcomingSceneReady,
+      }
 
       const exact = decoded.get(index)
       const displayIdx = exact ? index : findNearestDecoded(index)

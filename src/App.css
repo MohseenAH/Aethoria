@@ -30,8 +30,20 @@
 
 .mast-actions { display: flex; align-items: center; gap: .35rem; flex-shrink: 0; }
 .icon-btn { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 999px; background: #0c14169c; border: 1px solid #dfc28b29; color: var(--gold); transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
-.icon-btn:hover, .icon-btn[aria-expanded="true"] { border-color: #ffe3a288; color: #ffe3a2; background: #131f22d6; }
+.icon-btn:hover, .icon-btn[aria-expanded="true"], .icon-btn[data-active="true"] { border-color: #ffe3a288; color: #ffe3a2; background: #131f22d6; }
+.icon-btn:disabled { opacity: .35; cursor: not-allowed; }
 .icon-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.auto-pill { position: fixed; z-index: 4; top: clamp(3.9rem, 7.6vh, 4.9rem); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 1.5rem); display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .45rem .22rem .55rem; border-radius: 999px; background: #0c1417d9; border: 1px solid #dfc28b38; backdrop-filter: blur(8px); font: 500 .66rem var(--sans); letter-spacing: .1em; color: #e8dcc0; white-space: nowrap; }
+.auto-play-btn { display: inline-flex; align-items: center; gap: .32rem; padding: .24rem .42rem; border-radius: 999px; color: #ffe5a7; text-transform: uppercase; letter-spacing: .14em; transition: background-color .2s ease; }
+.auto-play-btn:hover { background: #dfc28b24; }
+.auto-play-btn svg { width: .78rem; height: .78rem; flex-shrink: 0; }
+.auto-step, .auto-speeds { display: inline-flex; align-items: center; gap: .12rem; border-left: 1px solid #dfc28b29; padding-left: .35rem; }
+.auto-step button, .auto-speeds button, .auto-close { min-width: 1.55rem; height: 1.6rem; padding: 0 .32rem; border-radius: 999px; color: var(--gold); opacity: .78; transition: opacity .2s ease, background-color .2s ease, color .2s ease; }
+.auto-step button:hover:not(:disabled), .auto-speeds button:hover, .auto-close:hover { opacity: 1; color: #ffe5a7; background: #dfc28b1f; }
+.auto-step button:disabled { opacity: .28; cursor: not-allowed; }
+.auto-speeds button[aria-pressed="true"] { opacity: 1; color: #ffe5a7; background: #dfc28b2b; }
+.auto-close { border-left: 1px solid #dfc28b29; border-radius: 0 999px 999px 0; padding-left: .42rem; font-size: .95rem; line-height: 1; }
 
 .visitor-settings { position: fixed; z-index: 8; top: clamp(4.1rem, 9vh, 6rem); right: clamp(1.2rem, 4.4vw, 5rem); width: min(20rem, calc(100vw - 2.4rem)); max-height: calc(100dvh - 5.5rem); overflow-y: auto; padding: 1rem 1.1rem; background: #0d1417eb; border: 1px solid #dfc28b44; color: #f4ebd4; font: .84rem/1.4 var(--sans); box-shadow: 0 14px 36px #0008; }
 .settings-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; padding-bottom: .5rem; border-bottom: 1px solid #dfc28b26; }
@@ -140,13 +152,16 @@ h1 { font-family: "Palatino Linotype", Palatino, "Times New Roman", serif; font-
   .kicker { letter-spacing: .2em; }
   .track { width: 1.35rem; }
   .horizon-mark { margin-bottom: 1.2rem; }
-  .mast-controls { gap: .4rem; }
-  .chapter-nav { padding: .08rem .4rem; gap: .25rem; }
+  .mast-controls { gap: .35rem; }
+  .chapter-nav { padding: .08rem .35rem; gap: .2rem; }
   .chapter-indicator { display: none; }
-  .chapter-rail { max-width: min(7.8rem, 33vw); gap: .1rem; }
-  .chapter-rail button { min-width: 1.55rem; min-height: 2.1rem; padding: .42rem .2rem; }
-  .mast-actions { gap: .25rem; }
-  .icon-btn { width: 1.95rem; height: 1.95rem; }
+  .chapter-rail { max-width: min(6.6rem, 29vw); gap: .08rem; }
+  .chapter-rail button { min-width: 1.42rem; min-height: 2.05rem; padding: .42rem .16rem; }
+  .mast-actions { gap: .22rem; }
+  .icon-btn { width: 1.85rem; height: 1.85rem; }
+  .auto-pill { top: 3.35rem; padding: .18rem .35rem .18rem .45rem; gap: .22rem; font-size: .62rem; }
+  .auto-step, .auto-speeds { padding-left: .24rem; }
+  .auto-step button, .auto-speeds button, .auto-close { min-width: 1.38rem; padding: 0 .22rem; }
   .narrative-beat { bottom: clamp(4.75rem, 13vh, 6.5rem); font-size: clamp(1.02rem, 4.2vw, 1.3rem); }
 }
 @media (max-height: 490px) {

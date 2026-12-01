@@ -118,6 +118,14 @@ export interface Settings {
   atmosphere: boolean
 }
 
+export interface RendererReadiness {
+  decodedAhead: number
+  compressedAhead: number
+  capacity: number
+  currentSceneRemaining: number
+  upcomingSceneReady: boolean
+}
+
 export interface Delivery {
   scene?: number
   shownScene?: number
@@ -132,13 +140,15 @@ export interface Delivery {
   decodedBytes: number
   compressedBytes: number
   avgFetchMs: number | null
+  avgDecodeMs?: number | null
   seekMs: number | null
   status: string
+  readiness?: RendererReadiness
 }
 
 export const emptyDelivery = (): Delivery => ({
   requested: null, displayed: null, targetTime: 0, shownTime: null, presentations: 0,
-  loaded: 0, cached: 0, decodedBytes: 0, compressedBytes: 0, avgFetchMs: null, seekMs: null, status: 'Loading',
+  loaded: 0, cached: 0, decodedBytes: 0, compressedBytes: 0, avgFetchMs: null, avgDecodeMs: null, seekMs: null, status: 'Loading',
 })
 
 export interface Surface { width: number; height: number; pixelRatio: number }

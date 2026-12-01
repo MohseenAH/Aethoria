@@ -84,6 +84,7 @@ export class AutoQualityController {
     scrollDelta: number,
     device: DeviceProfile,
     avgFetchMs = 0,
+    nearBoundary = false,
   ): 'performance' | 'cinematic' {
     const isSlowFrame = dtSeconds > 0.034
     const isLagging = stats.requested !== null && stats.displayed !== null && stats.requested !== stats.displayed
@@ -109,7 +110,7 @@ export class AutoQualityController {
     const canUpgrade = networkAllowsCinematic() && !device.isMobile && fastNet
 
     if (this.tier === 'performance') {
-      if (!canUpgrade || isStrained || (this.lastStarveAt && now - this.lastStarveAt < 5000)) {
+      if (!canUpgrade || nearBoundary || isStrained || (this.lastStarveAt && now - this.lastStarveAt < 5000)) {
         this.healthySince = 0
         if (isStrained) this.activeScrollTicks = 0
         return this.tier
